@@ -179,7 +179,7 @@ section.block { padding: clamp(64px, 9vw, 120px) 0; border-top: 1px solid var(--
 .docs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 40px); }
 .doc { margin: 0; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; align-items: start; }
 .doc .ph-frame { aspect-ratio: 210 / 297; width: 100%; padding: 8px; }
-.doc .ph-frame b { font-size: 10px; letter-spacing: .1em; }
+.doc .ph-frame b { font-size: 12px; letter-spacing: .1em; }
 .doc figcaption b { display: block; font: 400 20px/1.3 var(--serif); margin-bottom: 8px; }
 
 /* Team */
@@ -206,6 +206,8 @@ section.block { padding: clamp(64px, 9vw, 120px) 0; border-top: 1px solid var(--
 .contact > div:first-child { border-left: 0; padding-left: 0; }
 .contact .k { display: block; font: 500 11px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 10px; }
 .contact .v { font: 300 clamp(22px, 2.2vw, 28px)/1.3 var(--serif); }
+.contact .v .ph { font-size: 15px; }
+.person .role .ph, .ledger .v .ph { font-size: 13px; letter-spacing: 0; text-transform: none; }
 
 /* Footer */
 footer { background: var(--ink); color: #d8d3c7; padding: 48px 0 40px; font-size: 14px; }
@@ -259,16 +261,16 @@ footer a:hover { color: var(--brass); }
   .partners { grid-template-columns: 1fr; }
   .partners > div { padding: 20px 0 6px; border-left: 0; border-bottom: 1px solid var(--rule); }
   .docs { grid-template-columns: 1fr; gap: 0; }
-  .doc { grid-template-columns: 76px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .doc { grid-template-columns: 88px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
   .doc:first-child { padding-top: 0; }
   .doc .ph-frame span { display: none; }
-  .doc .ph-frame b { font-size: 9px; letter-spacing: .06em; }
+  .doc .ph-frame b { font-size: 12px; letter-spacing: .04em; }
   .doc figcaption b { font-size: 19px; }
   .team { grid-template-columns: 1fr; gap: 0; }
   .person { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--rule); }
   .person:first-child { padding-top: 0; }
   .person .ph-frame { padding: 8px; }
-  .person .ph-frame b { font-size: 10px; letter-spacing: .08em; }
+  .person .ph-frame b { font-size: 12px; letter-spacing: .06em; }
   .person .ph-frame span { display: none; }
   .person h3 { margin-top: 0; font-size: 21px; }
   .office .ph-frame { min-height: 240px; }
