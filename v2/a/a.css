@@ -370,3 +370,11 @@ h1, h2, h3 { font-weight: 300; font-variation-settings: "opsz" 72; }
   .ask { background: var(--paper); }
   .ask-panel { margin: -56px 10px 0; border-radius: 24px; background: rgba(246, 241, 232, .97); }
 }
+
+/* ---- Destination caption, compact (18.12): one column, hugs the text, covers far less of the photo ---- */
+.frame-cap { grid-template-columns: minmax(0, 1fr); column-gap: 0; max-width: min(500px, calc(100% - 2 * var(--pad))); padding: 26px 30px 28px; }
+.frame-where, .frame-name, .frame-line, .frame-season, .frame .link { grid-column: 1; grid-row: auto; }
+.frame-name { font-size: clamp(46px, 4.6vw, 76px); }
+.frame-line { margin-top: 14px; font-size: clamp(17px, 1.25vw, 20px); max-width: none; }
+.frame-season { margin-top: 16px; }
+.frame .link { margin-top: 18px; }
