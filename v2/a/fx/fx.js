@@ -38,19 +38,19 @@
       vec4 a = noise4c(q+swell*1.6+orbit*.64);
       vec4 b = noise4c(q*vec2(1.81,1.37)-orbit.yx*.76+swell);
       vec2 wave = a.rg-.5+(b.ba-.5)*.51+swell*.68;
-      vec2 delta = wave * vec2(1.1,1.58)*mix(.42,1.,depth);
+      vec2 delta = wave * vec2(2.2,3.0)*mix(.55,1.,depth);
       vec2 pos = uv+delta/size;
       vec3 still = texture2D(photo,uv).rgb;
       vec3 shifted = texture2D(photo,pos).rgb;
       float crest = a.b-.5+(b.g-.5)*.52;
       float line = 1.-smoothstep(.0,.16,abs(crest));
       float focus = line*smoothstep(.22,.80,a.a*.6+b.r*.4);
-      float light = (focus-.11)*.112 + wave.x*.035;
+      float light = (focus-.11)*.26 + wave.x*.06;
       // Composite just the change in light, retaining the native photo grain
       // even on screens with a higher pixel density than the drawing buffer.
-      vec3 diff = clamp(shifted-still,vec3(-.085),vec3(.085));
-      diff = diff*.44 + vec3(.91,1.,.86)*light*mix(.28,.62,depth);
-      float alpha = clamp(5.*max(abs(diff.r),max(abs(diff.g),abs(diff.b))),.01,.36);
+      vec3 diff = clamp(shifted-still,vec3(-.16),vec3(.16));
+      diff = diff*.7 + vec3(.91,1.,.86)*light*mix(.45,.9,depth);
+      float alpha = clamp(5.*max(abs(diff.r),max(abs(diff.g),abs(diff.b))),.01,.62);
       return vec4(clamp(still+diff/alpha,0.,1.),mask*alpha);
     }
     float vapor(vec2 p) {
@@ -73,7 +73,7 @@
       float band = smoothstep(-.105,.012,y);
       float back = 1.-smoothstep(.025,.16,abs(y-.018));
       float front = 1.-smoothstep(.018,.15,abs(y-mix(.06,narrow ? .081 : .135,ridge)));
-      float opacity = (.135*far*back+.16*near*front)*band;
+      float opacity = (.26*far*back+.30*near*front)*band;
       if (narrow) opacity *= 1.16;
       return vec4(.93,.905,.86,opacity*mask);
     }
