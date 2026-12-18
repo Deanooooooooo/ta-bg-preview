@@ -188,7 +188,9 @@ html:not(.js) .peek { display: none; }
 @media (max-width: 900px) {
   body { font-size: 19px; }
   .mast-bar { grid-template-columns: 1fr auto; }
-  .mast-nav, .mast-cta { display: none; }
+  .mast-nav { display: none; }
+  .mast-bar { grid-template-columns: 1fr auto auto; gap: 18px; }
+  .mast-cta { display: block; }
   .menu-btn { display: block; justify-self: end; appearance: none; background: none; border: 0; border-bottom: 1px solid currentColor; padding: 2px 0; font: 400 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: inherit; cursor: pointer; position: relative; z-index: 41; }
   .menu-open .menu-btn { position: fixed; top: 18px; right: var(--pad); }
   .mast-bar { padding: 14px 0 12px; }
@@ -238,6 +240,8 @@ html:not(.js) .peek { display: none; }
   .form-row { grid-template-columns: 1fr; gap: 22px; }
 }
 @media (max-width: 560px) {
+  .mast-bar > .mono { display: none; }
+  .mast-bar { grid-template-columns: auto auto; justify-content: end; gap: 22px; }
   .co { grid-template-columns: 1fr; }
   .co div:nth-child(2n) { padding-left: 0; border-left: 0; }
   .co dd { font-size: 20px; }

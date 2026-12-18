@@ -264,7 +264,7 @@ html:not(.js) .strip { display: none; }
 @media (max-height: 600px) and (max-width: 640px) {
   .hero { min-height: 560px; }
   .hero-lead, .hero-copy .eyebrow { display: none; }
-  .hero-slides { height: 50svh; min-height: 260px; }
+  .hero-slides { height: 44svh; min-height: 240px; }
   .hero h1 { font-size: 34px; }
   .hero-copy { padding-top: 18px; }
   .hero-actions { margin-top: 14px; gap: 12px 22px; }
