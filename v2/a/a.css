@@ -547,3 +547,21 @@ h1, h2, h3 { font-weight: 300; font-variation-settings: "opsz" 72; }
 .top.is-solid .top-cta:hover { background-color: var(--light) !important; color: #0e1112; }
 .menu-open .top.is-solid .mark-logo--white { opacity: 0; }
 .menu-open .top.is-solid .mark-logo--ink { opacity: 1; }
+
+/* ---- Dark top + champagne gold (18.12, Dean): partners row dark too; section headings, partner marks, VITA badge and footer logo in a soft gold ---- */
+.partners { --paper: #0e1112; --ink: #efe9df; --ink-2: rgba(239, 233, 223, .64); --rule: rgba(239, 233, 223, .13); background: #0e1112; color: var(--ink); border-top: 0; }
+:root { --gold: #d6bf91; }
+.partners-head h2, .dest-head h2, .insp-head h2, .how-copy h2, .agency-head h2, .ask-panel h2 { color: var(--gold); }
+.services li, .stages dt { color: #e8dcc0; }
+.partners-list img { opacity: .9; transition: opacity .4s var(--ease); }
+.partners-list li:hover img { opacity: 1; }
+.eyebrow--dark, .insp .eyebrow, .how .eyebrow, .agency .eyebrow, .ask .eyebrow { color: #b9a172; }
+.dest-head { --paper: #0e1112; --ink: #efe9df; --ink-2: rgba(239, 233, 223, .64); --rule: rgba(239, 233, 223, .13); background: #0e1112; color: var(--ink); }
+.dest-head > p:last-child { color: var(--ink-2); }
+body { background: #0e1112; }
+.menu { --paper: #0e1112; --ink: #efe9df; --ink-2: rgba(239, 233, 223, .64); --rule: rgba(239, 233, 223, .13); background: #0e1112; color: var(--ink); }
+.menu nav a { color: var(--gold); }
+.menu-open .top, .menu-open .top.is-solid { background: rgba(14, 17, 18, .9); color: var(--light); }
+.menu-open .top .mark-logo--white, .menu-open .top.is-solid .mark-logo--white { opacity: 1; }
+.menu-open .top .mark-logo--ink, .menu-open .top.is-solid .mark-logo--ink { opacity: 0; }
+@media (max-width: 980px) { .menu-open .top { background: rgba(14, 17, 18, .9); color: var(--light); } }
