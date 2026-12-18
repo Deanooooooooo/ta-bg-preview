@@ -72,10 +72,10 @@ p { margin: 0; }
 .slide .pic { position: absolute; inset: 0; }
 .js .slide.is-on img { animation: drift 9s linear both; }
 @keyframes drift { from { transform: scale(1.075); } to { transform: scale(1); } }
-.hero-shade { position: absolute; inset: 0; background: rgba(10, 13, 14, .28); }
+.hero-shade { position: absolute; inset: 0; background: rgba(10, 13, 14, .40); }
 .hero-copy { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(104px, 13vh, 140px); max-width: 1180px; }
 .hero-copy .eyebrow { margin-bottom: 26px; }
-.hero h1 { font-size: clamp(56px, 9vw, 148px); line-height: .94; letter-spacing: -.028em; max-width: 10ch; text-wrap: balance; }
+.hero h1 { font-size: clamp(56px, 8.4vw, 136px); line-height: .98; letter-spacing: -.012em; max-width: 10ch; text-wrap: balance; font-weight: 500; font-variation-settings: "opsz" 22; text-shadow: 0 1px 24px rgba(8, 10, 12, .35); }
 .hero-lead { margin-top: 26px; max-width: 34em; text-wrap: balance; font-size: clamp(18px, 1.35vw, 21px); line-height: 1.5; color: rgba(247, 243, 236, .9); }
 .hero-actions { margin-top: 34px; display: flex; align-items: center; gap: 34px; flex-wrap: wrap; }
 
@@ -194,7 +194,7 @@ html:not(.js) .strip { display: none; }
 
 /* footer */
 .foot { background: var(--paper); color: var(--ink-2); padding: clamp(64px, 8vw, 120px) var(--pad) 36px; border-top: 1px solid var(--rule); }
-.foot-mark { font: 400 clamp(54px, 12vw, 200px)/.9 var(--disp); color: var(--ink); letter-spacing: -.03em; }
+.foot-mark { font: 500 clamp(54px, 12vw, 200px)/.9 var(--disp); color: var(--ink); letter-spacing: -.012em; font-variation-settings: "opsz" 22; }
 .foot-row { margin-top: clamp(40px, 5vw, 72px); padding-top: 22px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 18px 40px; flex-wrap: wrap; font: 500 12.5px/1.6 var(--label); letter-spacing: .12em; text-transform: uppercase; }
 
 /* reveal */
@@ -297,3 +297,6 @@ html:not(.js) .strip { display: none; }
 
 /* Bulgarian locl forms off on every element (the font shorthand would otherwise reset it) */
 *, *::before, *::after { font-feature-settings: "locl" 0 !important; }
+
+h1, h2, h3 { font-variation-settings: "opsz" 28; }
+.hero h1, .foot-mark { font-variation-settings: "opsz" 22; }
