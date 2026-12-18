@@ -17,3 +17,6 @@
 @media (prefers-reduced-motion: reduce) {
   .travel-fx { display: none; }
 }
+.js #d-maldives .travel-fx {
+  transform: translateY(calc(var(--cover, 0) * -6%)) scale(calc(1.12 - .12 * var(--p, 1)));
+}

@@ -38,19 +38,19 @@
       vec4 a = noise4c(q+swell*1.6+orbit*.64);
       vec4 b = noise4c(q*vec2(1.81,1.37)-orbit.yx*.76+swell);
       vec2 wave = a.rg-.5+(b.ba-.5)*.51+swell*.68;
-      vec2 delta = wave * vec2(2.2,3.0)*mix(.55,1.,depth);
+      vec2 delta = wave * vec2(3.0,4.2)*mix(.6,1.,depth);
       vec2 pos = uv+delta/size;
       vec3 still = texture2D(photo,uv).rgb;
       vec3 shifted = texture2D(photo,pos).rgb;
       float crest = a.b-.5+(b.g-.5)*.52;
       float line = 1.-smoothstep(.0,.16,abs(crest));
       float focus = line*smoothstep(.22,.80,a.a*.6+b.r*.4);
-      float light = (focus-.11)*.26 + wave.x*.06;
+      float light = (focus-.11)*.36 + wave.x*.08;
       // Composite just the change in light, retaining the native photo grain
       // even on screens with a higher pixel density than the drawing buffer.
       vec3 diff = clamp(shifted-still,vec3(-.16),vec3(.16));
       diff = diff*.7 + vec3(.91,1.,.86)*light*mix(.45,.9,depth);
-      float alpha = clamp(5.*max(abs(diff.r),max(abs(diff.g),abs(diff.b))),.01,.62);
+      float alpha = clamp(5.*max(abs(diff.r),max(abs(diff.g),abs(diff.b))),.01,.75);
       return vec4(clamp(still+diff/alpha,0.,1.),mask*alpha);
     }
     float vapor(vec2 p) {
@@ -128,7 +128,7 @@
 
     return {
       setup(item,mask,mobile) {
-        const {img,id,pic} = item;
+        const {img,pic} = item; const id = item.scene;
         const w = pic.clientWidth, h = pic.clientHeight;
         const scale = Math.min(1,(mobile ? 840 : 1536)/Math.max(w,h));
         canvas.width = Math.round(w*scale);
@@ -157,10 +157,11 @@
   function start() {
     const slide = document.querySelector('.slide[data-key="maldives"]');
     const chapter = document.querySelector('.strip a[href="#d-bhutan"]');
-    const items = [slide,document.querySelector('#d-bhutan'),document.querySelector('.insp-feat')]
+    const chapterM = document.querySelector('.strip a[href="#d-maldives"]');
+    const items = [slide,document.querySelector('#d-bhutan'),document.querySelector('.insp-feat'),document.querySelector('#d-maldives')]
       .map((root,id) => ({
-        id, pic:root.querySelector('picture'), img:root.querySelector('img'),
-        name:['lagoon','ridge','valley'][id], elapsed:0, visible:false
+        id, scene:[0,1,2,0][id], pic:root.querySelector('picture'), img:root.querySelector('img'),
+        name:['lagoon','ridge','valley','lagoon'][id], elapsed:0, visible:false
       }));
     const canvas = document.createElement('canvas');
     canvas.className = 'travel-fx';
@@ -186,7 +187,8 @@
       const next = !document.hidden && !reduce.matches && items.find(item =>
         item.visible && item.img.complete && item.img.naturalWidth &&
         (item.id===0 ? slide.classList.contains('is-on') :
-          item.id===1 ? chapter.classList.contains('is-on') : true));
+          item.id===1 ? chapter.classList.contains('is-on') :
+          item.id===3 ? chapterM.classList.contains('is-on') : true));
       if (!force && next===active) return;
       stop();
       if (!next) return;
@@ -231,7 +233,7 @@
       item.img.addEventListener('load',()=>select(active===item));
     }
     const classes = new MutationObserver(refresh);
-    for (const node of [slide,chapter])
+    for (const node of [slide,chapter,chapterM])
       classes.observe(node,{attributes:true,attributeFilter:['class']});
     document.addEventListener('visibilitychange',refresh);
     reduce.addEventListener('change',refresh);
