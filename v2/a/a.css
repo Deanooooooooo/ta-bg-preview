@@ -590,3 +590,19 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
 .foot-mark img { height: clamp(72px, 7vw, 110px); }
 .foot-row { border-top-color: rgba(214, 191, 145, .2); }
 @media (prefers-reduced-motion: reduce) { .insp-tile a img, .insp-feat img { transition: none; } .insp-tile a:hover img, .insp-feat:hover img { transform: none; } }
+
+/* ---- Menu, quieter (18.12): smaller centred serif, gold italic on tap, language as small caps, slow staggered fade ---- */
+.menu { padding: 120px var(--pad) 36px; justify-content: center; align-items: center; text-align: center; gap: 48px; }
+.menu nav { gap: 0; justify-items: center; }
+.menu nav a { font: 300 clamp(24px, 6.8vw, 30px)/1 var(--disp); letter-spacing: .015em; color: var(--ink); padding: 15px 0; font-variation-settings: "opsz" 36; transition: color .4s var(--ease); }
+.menu nav a:hover, .menu nav a:focus-visible { color: var(--gold); font-style: italic; }
+.menu nav a[hreflang] { margin-top: 26px; padding-top: 30px; border-top: 1px solid rgba(214, 191, 145, .3); font: 500 12px/1 var(--label); letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
+.menu-foot { font: 500 11px/1.8 var(--label); letter-spacing: .24em; text-transform: uppercase; color: rgba(239, 233, 223, .45); }
+.menu:not([hidden]) nav a { animation: menuIn .9s var(--ease) both; }
+.menu:not([hidden]) nav a:nth-child(2) { animation-delay: .05s; } .menu:not([hidden]) nav a:nth-child(3) { animation-delay: .1s; }
+.menu:not([hidden]) nav a:nth-child(4) { animation-delay: .15s; } .menu:not([hidden]) nav a:nth-child(5) { animation-delay: .2s; }
+.menu:not([hidden]) nav a:nth-child(6) { animation-delay: .25s; } .menu:not([hidden]) nav a:nth-child(7) { animation-delay: .3s; }
+@keyframes menuIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .menu:not([hidden]) nav a { animation: none; } }
+.menu { overflow-y: auto; }
+@media (max-height: 680px) { .menu { justify-content: flex-start; padding-top: 108px; gap: 28px; } .menu nav a { padding: 10px 0; font-size: 24px; } .menu nav a[hreflang] { margin-top: 14px; padding-top: 20px; } }
