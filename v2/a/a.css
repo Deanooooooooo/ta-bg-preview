@@ -1,4 +1,4 @@
-/* Probe A "Кинолента": cinematic reel. Display Bodoni Moda (Latin, optical sizes) with Prata for Cyrillic, text and labels Jost. */
+/* Probe A "Кинолента": cinematic reel. Display Newsreader light (Latin, optical sizes) with Literata light for Cyrillic, text and labels Jost. */
 :root {
   --paper: #f6f1e8;
   --paper-2: #ece5d8;
@@ -8,7 +8,7 @@
   --brass: #9c7f52;
   --rule: rgba(26, 31, 34, .16);
   --light: #f7f3ec;
-  --disp: "Bodoni Moda", "Prata", "Didot", "Times New Roman", serif;
+  --disp: "Newsreader", "Literata", Georgia, serif;
   --text: "Jost", "Helvetica Neue", Arial, sans-serif;
   --label: "Jost", "Helvetica Neue", Arial, sans-serif;
   --pad: clamp(20px, 4.4vw, 72px);
@@ -75,7 +75,7 @@ p { margin: 0; }
 .hero-shade { position: absolute; inset: 0; background: rgba(10, 13, 14, .40); }
 .hero-copy { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(104px, 13vh, 140px); max-width: 1180px; }
 .hero-copy .eyebrow { margin-bottom: 26px; }
-.hero h1 { font-size: clamp(56px, 8.4vw, 136px); line-height: .98; letter-spacing: -.012em; max-width: 10ch; text-wrap: balance; font-weight: 500; font-variation-settings: "opsz" 22; text-shadow: 0 1px 24px rgba(8, 10, 12, .35); }
+.hero h1 { font-size: clamp(56px, 8.4vw, 136px); line-height: .98; letter-spacing: -.012em; max-width: 10ch; text-wrap: balance; font-weight: 300; font-variation-settings: "opsz" 72; text-shadow: 0 1px 24px rgba(8, 10, 12, .35); }
 .hero-lead { margin-top: 26px; max-width: 34em; text-wrap: balance; font-size: clamp(18px, 1.35vw, 21px); line-height: 1.5; color: rgba(247, 243, 236, .9); }
 .hero-actions { margin-top: 34px; display: flex; align-items: center; gap: 34px; flex-wrap: wrap; }
 
@@ -194,7 +194,7 @@ html:not(.js) .strip { display: none; }
 
 /* footer */
 .foot { background: var(--paper); color: var(--ink-2); padding: clamp(64px, 8vw, 120px) var(--pad) 36px; border-top: 1px solid var(--rule); }
-.foot-mark { font: 500 clamp(54px, 12vw, 200px)/.9 var(--disp); color: var(--ink); letter-spacing: -.012em; font-variation-settings: "opsz" 22; }
+.foot-mark { font: 300 clamp(54px, 12vw, 200px)/.9 var(--disp); color: var(--ink); letter-spacing: -.012em; font-variation-settings: "opsz" 72; }
 .foot-row { margin-top: clamp(40px, 5vw, 72px); padding-top: 22px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 18px 40px; flex-wrap: wrap; font: 500 12.5px/1.6 var(--label); letter-spacing: .12em; text-transform: uppercase; }
 
 /* reveal */
@@ -293,10 +293,10 @@ html:not(.js) .strip { display: none; }
 .top-nav .lang:hover { opacity: 1; }
 
 /* section headings below hero size: sturdier optical size so hairlines hold */
-.intro-h, .dest-head h2, .how-copy h2, .agency-head h2, .ask-panel h2, .services li, .stages dt, .person strong, .menu nav a { font-variation-settings: "opsz" 28; letter-spacing: -.02em; }
+.intro-h, .dest-head h2, .how-copy h2, .agency-head h2, .ask-panel h2, .services li, .stages dt, .person strong, .menu nav a { font-variation-settings: "opsz" 48; letter-spacing: -.01em; }
 
 /* Bulgarian locl forms off on every element (the font shorthand would otherwise reset it) */
 *, *::before, *::after { font-feature-settings: "locl" 0 !important; }
 
-h1, h2, h3 { font-variation-settings: "opsz" 28; }
-.hero h1, .foot-mark { font-variation-settings: "opsz" 22; }
+h1, h2, h3 { font-weight: 300; font-variation-settings: "opsz" 72; }
+.hero h1, .foot-mark { font-variation-settings: "opsz" 72; }
