@@ -419,3 +419,92 @@ h1, h2, h3 { font-weight: 300; font-variation-settings: "opsz" 72; }
   .partners-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; gap: 44px 20px; }
   .partners-list img { height: calc(var(--h) * .82); }
 }
+
+/* ---- Inspiration (Niki 18.12): one promoted destination + an editorial mosaic; every tile opens the enquiry with its destination chosen.
+   Tiles: --w desktop columns of 12 (each band adds up to 12), --h desktop rows; .insp-tile--full / --half = width on phones. ---- */
+.insp { padding: clamp(88px, 9vw, 150px) var(--pad) clamp(80px, 9vw, 140px); background: var(--paper); }
+.insp-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; margin-bottom: clamp(40px, 4.4vw, 72px); }
+.insp-head .eyebrow { grid-column: 1 / -1; }
+.insp-head h2 { font-size: clamp(40px, 5.6vw, 88px); line-height: 1; max-width: 12ch; font-variation-settings: "opsz" 48; letter-spacing: -.01em; text-wrap: balance; }
+.insp-head > p:last-child { color: var(--ink-2); max-width: 26em; justify-self: end; }
+.insp-where { display: block; font: 500 12px/1.2 var(--label); letter-spacing: .24em; text-transform: uppercase; color: rgba(247, 243, 236, .78); }
+
+/* featured */
+.insp-feat { position: relative; display: grid; justify-items: end; align-items: end; min-height: clamp(540px, 46vw, 740px); color: var(--light); text-decoration: none; overflow: hidden; background: #2a2f31; }
+.insp-feat-pic { position: absolute; inset: 0; height: 100%; }
+.insp-feat-pic img { object-position: var(--pos, 50% 50%); }
+.insp-feat::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to left, rgba(10, 16, 18, .22), rgba(10, 16, 18, 0) 45%); pointer-events: none; }
+.insp-feat-card { position: relative; z-index: 2; width: min(440px, calc(100% - 2 * clamp(24px, 3vw, 44px))); margin: clamp(24px, 3vw, 44px); padding: 28px 32px 30px; border-radius: 26px; background: rgba(14, 24, 28, .28); border: 1px solid rgba(255, 255, 255, .22); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18); -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2); }
+.insp-flag { display: inline-block; font: 500 11.5px/1 var(--label); letter-spacing: .22em; text-transform: uppercase; color: var(--ink); background: var(--light); padding: 8px 13px 7px; border-radius: 999px; margin-bottom: 20px; }
+.insp-feat-name { font-size: clamp(52px, 5.4vw, 88px); line-height: .95; letter-spacing: -.02em; margin: 12px 0 16px; }
+.insp-feat-line { font-size: clamp(17px, 1.2vw, 19px); line-height: 1.5; }
+.insp-feat-more { margin-top: 10px; font-size: 16px; line-height: 1.5; color: rgba(247, 243, 236, .84); }
+.insp-feat-season { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(247, 243, 236, .3); font: 500 12px/1.6 var(--label); letter-spacing: .16em; text-transform: uppercase; color: rgba(247, 243, 236, .88); }
+.insp-feat-season span { color: rgba(247, 243, 236, .58); margin-right: 10px; }
+.insp-feat-cta { display: inline-block; margin-top: 20px; }
+.insp-feat:hover .insp-feat-cta, .insp-feat:focus-visible .insp-feat-cta { background-size: 30% 1px; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .insp-feat-card { background: rgba(14, 24, 28, .66); } }
+
+/* mosaic */
+.insp-grid { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(50px, 5.2vw, 84px); gap: 14px; }
+.insp-tile { position: relative; min-width: 0; grid-column: span var(--w, 4); grid-row: span var(--h, 5); }
+.insp-tile a { position: absolute; inset: 0; display: block; overflow: hidden; color: var(--light); text-decoration: none; background: #2a2f31; }
+.insp-pic { position: absolute; inset: 0; height: 100%; }
+.insp-pic img { object-position: var(--pos, 50% 50%); }
+.insp-tile a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 16, 18, .76) 0%, rgba(10, 16, 18, .46) 30%, rgba(10, 16, 18, .12) 54%, rgba(10, 16, 18, 0) 68%); transition: opacity .6s var(--ease); pointer-events: none; }
+.insp-tile a:hover::after, .insp-tile a:focus-visible::after { opacity: .8; }
+.insp-cap { text-shadow: 0 1px 14px rgba(6, 12, 14, .35); position: absolute; z-index: 1; left: clamp(20px, 1.8vw, 28px); right: clamp(20px, 1.8vw, 28px); bottom: clamp(20px, 1.8vw, 26px); display: grid; justify-items: start; }
+.insp-cap .insp-where { margin-bottom: 10px; }
+.insp-name { font: 300 clamp(30px, 2.6vw, 44px)/1 var(--disp); letter-spacing: -.015em; font-variation-settings: "opsz" 48; }
+.insp-line { margin-top: 10px; max-width: 24em; font-size: 15.5px; line-height: 1.45; color: rgba(247, 243, 236, .9); }
+.insp-go { margin-top: 14px; padding: 5px 0; font: 500 12px/1 var(--label); letter-spacing: .2em; text-transform: uppercase; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s var(--ease); }
+.insp-go::after { content: " →"; letter-spacing: 0; }
+.insp-tile a:hover .insp-go, .insp-tile a:focus-visible .insp-go { background-size: 100% 1px; }
+.insp-tile a:focus-visible, .insp-feat:focus-visible { outline-offset: 3px; }
+
+.foot-credits { margin-top: 18px; max-width: 120ch; font-size: 13.5px; line-height: 1.65; color: #7d7468; }
+.foot-credits a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.foot-credits a:hover { color: var(--lagoon); }
+
+@media (max-width: 1180px) and (min-width: 981px) { .insp-line { font-size: 14.5px; } .insp-name { font-size: 30px; } }
+@media (max-width: 980px) {
+  .insp-head { grid-template-columns: 1fr; }
+  .insp-head > p:last-child { justify-self: start; }
+  /* phones and tablets: two columns, captions under the photos like a magazine page */
+  .insp-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-rows: auto; gap: 40px 12px; margin-top: 40px; }
+  .insp-tile { grid-column: auto; grid-row: auto; }
+  .insp-tile--full { grid-column: 1 / -1; }
+  .insp-tile a { position: relative; inset: auto; overflow: visible; background: none; color: var(--ink); }
+  .insp-tile a::after { content: none; }
+  .insp-pic { position: relative; inset: auto; height: auto; aspect-ratio: 3 / 4; }
+  .insp-tile--full .insp-pic { aspect-ratio: 3 / 2; }
+  .insp-cap { position: static; margin-top: 14px; text-shadow: none; }
+  .insp-cap .insp-where { margin-bottom: 8px; color: var(--brass); font-size: 11.5px; letter-spacing: .2em; }
+  .insp-name { font-size: clamp(26px, 6.4vw, 36px); }
+  .insp-tile--full .insp-name { font-size: clamp(32px, 8.4vw, 44px); }
+  .insp-line { margin-top: 8px; font-size: 15px; color: var(--ink-2); }
+  .insp-go { margin-top: 12px; font-size: 11.5px; color: var(--lagoon); background-size: 100% 1px; }
+}
+@media (max-width: 980px) {
+  .insp-feat { display: block; min-height: 0; overflow: visible; background: none; color: var(--ink); }
+  .insp-feat::before { content: none; }
+  .insp-feat-pic { position: relative; inset: auto; height: auto; aspect-ratio: 3 / 2; }
+  .insp-feat-card { width: auto; margin: -84px 10px 0; padding: 24px 22px 26px; border-radius: 24px; background: rgba(246, 241, 232, .97); border-color: rgba(255, 255, 255, .6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6); }
+  .insp-flag { background: var(--lagoon); color: var(--light); margin-bottom: 16px; }
+  .insp-feat .insp-where { color: var(--brass); }
+  .insp-feat-name { font-size: clamp(46px, 13vw, 60px); margin: 10px 0 12px; }
+  .insp-feat-line { font-size: 17px; }
+  .insp-feat-more { color: var(--ink-2); font-size: 15.5px; }
+  .insp-feat-season { color: var(--ink-2); border-top-color: var(--rule); font-size: 11px; }
+  .insp-feat-season span { color: #8a8176; }
+  .insp-feat-cta { color: var(--lagoon); }
+}
+@media (max-width: 980px) and (min-width: 701px) { .insp-feat-card { margin: -96px 28px 0; max-width: 560px; } }
+@media (max-width: 700px) {
+  .insp-feat-pic { aspect-ratio: 4 / 5; }
+  .insp-grid { gap: 36px 10px; margin-top: 44px; }
+  .insp-tile--full .insp-pic { aspect-ratio: 4 / 3; }
+  .insp-line { font-size: 14.5px; }
+  .foot-credits { font-size: 13px; }
+}
+@media (max-width: 380px) { .insp-tile--half .insp-line { font-size: 14px; } }
