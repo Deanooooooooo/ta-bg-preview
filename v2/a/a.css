@@ -229,8 +229,12 @@ html:not(.js) .strip { display: none; }
 }
 @media (max-width: 640px) {
   body { font-size: 18px; }
-  .hero { min-height: 600px; }
-  .hero-copy { bottom: 112px; }
+  /* phones: photo on top, headline on a solid band below it (no text over the picture) */
+  .hero { height: auto; min-height: 0; display: flex; flex-direction: column; background: #101415; }
+  .hero-slides { position: relative; inset: auto; height: 56svh; min-height: 320px; }
+  .hero-shade { display: none; }
+  .hero-copy { position: relative; left: auto; right: auto; bottom: auto; padding: 26px var(--pad) 28px; }
+  .reel { position: relative; }
   .hero h1 { font-size: clamp(38px, 10.6vw, 50px); line-height: 1.04; }
   .hero-lead { font-size: 17px; margin-top: 18px; }
   .hero-actions { margin-top: 24px; gap: 22px; }
@@ -259,8 +263,12 @@ html:not(.js) .strip { display: none; }
 }
 @media (max-height: 600px) and (max-width: 640px) {
   .hero { min-height: 560px; }
-  .hero-lead { display: none; }
-  .hero-copy { bottom: 84px; }
+  .hero-lead, .hero-copy .eyebrow { display: none; }
+  .hero-slides { height: 50svh; min-height: 260px; }
+  .hero h1 { font-size: 34px; }
+  .hero-copy { padding-top: 18px; }
+  .hero-actions { margin-top: 14px; gap: 12px 22px; }
+  .hero-actions .btn { padding: 13px 20px; }
   .frame-where { display: none; }
   .frame-season { margin-top: 8px; padding-top: 8px; }
   .frame .link { margin-top: 10px; }

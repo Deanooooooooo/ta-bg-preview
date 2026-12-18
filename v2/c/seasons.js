@@ -13,7 +13,7 @@ const monthName = radio => radio.nextElementSibling.textContent;
 const nameOf = place => place.querySelector('h3').textContent;
 const best = place => place.dataset.months.split(' ');
 const leads = ['alps', 'dubai', 'kyoto', 'paris', 'amalfi', 'santorini',
-  'como', 'bali', 'amalfi', 'seychelles', 'kyoto-autumn', 'maldives'];
+  'como', 'bali', 'amalfi', 'seychelles', 'kyoto-autumn', 'alps'];
 // Keep the services photograph distinct from the current destination spread.
 const supporting = document.querySelector('.process-photo');
 const lake = supporting.firstElementChild;
