@@ -1,5 +1,6 @@
 // Probe B: destination index with a photo that follows the pointer (desktop) or the row in the middle of the screen (touch).
 (() => {
+  const EN = document.documentElement.lang === "en";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)");
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -11,7 +12,7 @@
 
   // menu
   const btn = $(".menu-btn"), menu = $("#menu");
-  const setMenu = (open) => { menu.hidden = !open; btn.setAttribute("aria-expanded", open); btn.textContent = open ? "Затвори" : "Меню"; document.documentElement.classList.toggle("menu-open", open); document.body.style.overflow = open ? "hidden" : ""; };
+  const setMenu = (open) => { menu.hidden = !open; btn.setAttribute("aria-expanded", open); btn.textContent = open ? (EN ? "Close" : "Затвори") : (EN ? "Menu" : "Меню"); document.documentElement.classList.toggle("menu-open", open); document.body.style.overflow = open ? "hidden" : ""; };
   btn.addEventListener("click", () => setMenu(menu.hidden));
   $$("#menu a").forEach(a => a.addEventListener("click", () => setMenu(false)));
   addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { setMenu(false); btn.focus(); } });

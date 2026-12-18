@@ -5,13 +5,14 @@
   --paper: #fcfaf5;
   --sand: #f2ede3;
   --rule: #cec7b9;
-  --display: 'Noto Serif Display', Georgia, serif;
+  --display: 'Gilda Display', 'Forum', 'Didot', Georgia, serif;
   --pad: clamp(24px, 5vw, 110px);
   --space: clamp(75px, 8.5vw, 148px);
   color: var(--ink);
   background: var(--paper);
   font: 400 17px/1.6 Literata, Georgia, serif;
   font-synthesis: none;
+  font-feature-settings: "locl" 0;
   scroll-behavior: smooth;
 }
 * {box-sizing:border-box}
@@ -31,9 +32,9 @@ svg {fill:none;stroke:currentColor;stroke-width:1.2;flex:none}
 .arrow {width:27px;height:18px}
 .sun {width:74px;color:var(--brass);stroke-width:1.4}
 .wrap {width:min(86%,1350px);margin-inline:auto}
-h1,h2,h3,.brand {font:300 1em/1.12 var(--display);letter-spacing:-.043em}
-h2 {font-size:clamp(46px,4.35vw,76px)}
-h3 {font-size:clamp(27px,2.1vw,38px)}
+h1,h2,h3,.brand {font:400 1em/1.08 var(--display);letter-spacing:-.018em}
+h2 {font-size:clamp(46px,5.4vw,88px)}
+h3 {font-size:clamp(28px,2.3vw,40px)}
 p {color:var(--text)}
 .label {font:650 11px/1.5 Manrope,sans-serif; text-transform:uppercase; letter-spacing:.19em; color:var(--brass)}
 .line-link {display:inline-flex;align-items:center;gap:15px; border-bottom:1px solid; padding-block:6px; font-size:14px; font-weight:600}
@@ -44,19 +45,19 @@ header {display:flex;align-items:center;position:relative;padding-inline:var(--p
 .brand {display:inline-flex;flex-direction:column;align-items:center;gap:8px;font-size:34px;line-height:1; white-space:nowrap}
 .brand small {font:600 9px/1.2 Manrope,sans-serif;letter-spacing:.185em;text-transform:uppercase}
 nav {display:contents}
-header a:not(.identity) {font-size:14px;font-weight:550;letter-spacing:.015em}
+header a:not(.identity) {font:600 12px/1.2 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase}
 nav a:nth-child(3) {margin-left:auto}
 nav .lang {font-family:Manrope,sans-serif;font-size:12px;letter-spacing:.12em}
 .ask {display:inline-flex; align-items:center;gap:21px;padding:12px 23px;color:var(--paper);background:var(--ink)}
 .ask:hover,.send:hover {background:var(--brass);color:white}
 .menu {display:none}
-.hero {position:relative;height:min(50vw,860px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+.hero {position:relative;height:min(50vw,860px);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr)}
 .hero-fig {position:relative;grid-column:2;grid-row:1;margin:0;min-height:0}
 .hero-fig picture {position:absolute;inset:0}
 .hero img {object-position:28% 60%}
 .hero-cap {position:absolute;left:0;bottom:0;background:var(--paper);padding:12px 18px 0 0;color:var(--ink)}
 .hero-type {grid-column:1;grid-row:1;align-self:center;padding:0 clamp(28px,3.4vw,64px) 0 var(--pad);display:flex;align-items:flex-start;flex-direction:column}
-h1 {font-size:min(5.6vw,104px);line-height:1;margin:0 0 .4em;text-wrap:balance}
+h1 {font-size:min(7.8vw,136px);line-height:.96;letter-spacing:-.025em;margin:0 0 .36em;text-wrap:balance}
 .hero .line-link:hover {color:#0a1a23;border-bottom-width:2px}
 .hero .arrow {width:21px;transform:rotate(90deg)}
 .hero .line-link {font-family:Manrope,sans-serif}
@@ -69,7 +70,7 @@ h1 {font-size:min(5.6vw,104px);line-height:1;margin:0 0 .4em;text-wrap:balance}
 .months {width:min(100%,1500px);display:flex;align-items:stretch;justify-content:space-between;position:relative;scroll-snap-type:x proximity}
 .months label {position:relative;cursor:pointer;flex:1 0 auto;scroll-snap-align:center;min-width:0}
 .months input {appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.months span {position:relative;pointer-events:none;display:block;text-align:center;border-bottom:1px solid var(--rule);padding:10px 0 23px;font:300 clamp(17px,1.33vw,24px)/1.4 var(--display);letter-spacing:-.02em;color:#47555b}
+.months span {position:relative;pointer-events:none;display:block;text-align:center;border-bottom:1px solid var(--rule);padding:10px 0 23px;font:400 clamp(17px,1.33vw,24px)/1.4 var(--display);letter-spacing:-.01em;color:#47555b}
 .months .sun {position:absolute;bottom:0;left:var(--offset);width:38px;transform:translateX(-50%);background:var(--paper);height:22px;pointer-events:none;stroke-width:2.2;transition:left .7s cubic-bezier(.15,.65,.25,1)}
 .months :checked + span,.months label:hover span {color:var(--brass)}
 .months input:focus-visible {outline-offset:-3px}
@@ -91,7 +92,7 @@ article[data-place="alps"] img {object-position:center 38%}
   article picture {margin-bottom:20px}
 }
 .caption {margin-top:26px}
-.caption h3 {font-size:clamp(33px,3.35vw,61px);margin:7px 0 13px}
+.caption h3 {font-size:clamp(36px,4.3vw,72px);margin:7px 0 13px}
 .caption .enq {margin-top:20px;align-self:flex-start;color:var(--brass);font-family:Manrope,sans-serif}
 .ledger .arrow {transform:rotate(-45deg)}
 .caption p:not(.label) {max-width:100%}
@@ -104,7 +105,7 @@ article[data-place="alps"] img {object-position:center 38%}
 .other-list {margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 32px}
 .other-row {display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px;align-items:start}
 .other-row picture {width:84px;height:104px}
-.other-name {font:300 24px/1.15 var(--display);letter-spacing:-.03em;color:var(--ink)}
+.other-name {font:400 24px/1.15 var(--display);letter-spacing:-.01em;color:var(--ink)}
 .other-months {display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
 .other-months button {font:550 13px/1.4 Manrope,sans-serif;color:var(--brass);border-bottom:1px solid currentColor;padding:2px 0}
 
@@ -117,7 +118,7 @@ article[data-place="alps"] img {object-position:center 38%}
 .stages {padding-block:3vw}
 .stages h2 {margin:10px 0 40px}
 .svc {list-style:none;margin:0;padding:0;border-bottom:1px solid var(--rule)}
-.svc li {font:300 clamp(23px,2vw,32px)/1.25 var(--display);letter-spacing:-.025em;padding:18px 0;border-top:1px solid var(--rule)}
+.svc li {font:400 clamp(23px,2vw,32px)/1.25 var(--display);letter-spacing:-.01em;padding:18px 0;border-top:1px solid var(--rule)}
 .stages div {border-top:1px solid var(--rule);padding:21px 0 25px}
 .stages div:last-child {padding-bottom:0}
 .stages p {margin-top:11px;max-width:38em}
@@ -133,10 +134,10 @@ dt {font-size:14px;color:var(--text);overflow-wrap:anywhere}
 .form-note {font:650 11px/1.5 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);padding-bottom:12px;border-bottom:1px solid var(--rule)}
 .plates {display:grid;grid-template-columns:1fr;gap:20px}
 .plates figure {display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:center}
-.plates figure div {width:64px;height:64px;display:grid;place-items:center;background:#ebe6db;border:1px solid var(--rule);font:300 24px/1 var(--display);letter-spacing:-.04em;color:#8f795c}
+.plates figure div {width:64px;height:64px;display:grid;place-items:center;background:#ebe6db;border:1px solid var(--rule);font:400 24px/1 var(--display);letter-spacing:-.01em;color:#8f795c}
 .plates .office div::before {content:"";width:24px;height:18px;border:1px solid #8f795c;border-top-width:5px}
 .plates figcaption {display:grid;gap:4px}
-.plates strong {font:300 24px/1.2 var(--display);letter-spacing:-.025em;font-weight:300}
+.plates strong {font:400 25px/1.2 var(--display);letter-spacing:-.01em}
 .plates figcaption span {font:650 11px/1.4 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
 .contact {grid-template-columns:35% 54%;grid-template-rows:auto 1fr;row-gap:48px}
 .intro p {margin-top:26px;max-width:28em}
@@ -200,8 +201,8 @@ footer .brand small {font-size:8px}
   .ask {margin-left:auto;background:none;padding:10px 0;color:var(--ink);border-bottom:1px solid var(--brass)}
   .ask:hover {background:none;color:var(--brass)}
   .ask .arrow {display:none}
-  .hero {height:60vw;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-  h1 {font-size:6.4vw}
+  .hero {height:60vw;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  h1 {font-size:7.4vw}
   .records {display:flex;flex-direction:column;gap:50px;margin-top:35px}
   .ledger {width:100%}
   .plates {width:100%}
@@ -220,7 +221,7 @@ footer .brand small {font-size:8px}
   .hero-type {position:static;order:-1;padding:6px 6vw 18px;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
   .hero-fig {position:relative;height:clamp(250px,min(52svh,120vw),560px)}
   .hero-cap {left:6vw;padding:9px 12px 0;font-size:10px}
-  h1 {font-size:clamp(34px,10.4vw,48px);margin:0}
+  h1 {font-size:clamp(38px,11.6vw,54px);margin:0}
   h1 br {display:none}
   .hero .line-link {font-size:12px;gap:6px}
   .hero .arrow {width:17px}
@@ -243,7 +244,7 @@ footer .brand small {font-size:8px}
   .other {margin-top:48px}
   summary {font-size:21px}
   .other button {flex-direction:column;gap:6px}
-  h2 {font-size:42px}
+  h2 {font-size:46px}
   .process,.contact {display:flex;flex-direction:column;gap:36px}
   .process-photo {height:62vw}
   .process-photo picture {position:static}
@@ -267,7 +268,7 @@ footer .brand small {font-size:8px}
   .spread article picture {aspect-ratio:1.13}
   .hero-fig {height:44svh;min-height:220px}
   .hero-type {padding-bottom:12px}
-  h1 {font-size:34px}
+  h1 {font-size:38px}
   #calendar {padding-top:20px}
   .rail {padding-top:6px}
 }
