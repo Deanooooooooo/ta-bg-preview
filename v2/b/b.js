@@ -18,7 +18,12 @@
 
   // index: hover, focus or scroll picks a destination; the sticky photo panel follows
   const rows = $$(".row"), frames = $$(".peek-f"), capN = $(".peek-n"), capW = $(".peek-w");
-  let act = "", hovering = false;
+  let act = "", hovering = false, locked = false;
+  // descriptions are visible without JS; with JS they open on demand
+  rows.forEach(r => { r.querySelector(".row-d").hidden = true; });
+  // a deliberate choice holds until the visitor scrolls by hand again
+  ["wheel", "touchstart", "keydown"].forEach(t => addEventListener(t, e => { if (t !== "keydown" || ["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(e.key)) locked = false; }, { passive: true }));
+  const choose = (r) => { const b = r.querySelector(".row-b"); if (b.getAttribute("aria-expanded") !== "true") { b.setAttribute("aria-expanded", true); $("#" + b.getAttribute("aria-controls")).hidden = false; } hovering = false; locked = true; activate(r.dataset.k); };
   const activate = (k) => {
     if (k === act) return;
     act = k;
@@ -37,14 +42,14 @@
       const open = b.getAttribute("aria-expanded") !== "true";
       b.setAttribute("aria-expanded", open);
       $("#" + b.getAttribute("aria-controls")).hidden = !open;
-      activate(r.dataset.k);
+      locked = true; activate(r.dataset.k);
     });
   });
   // scroll: the row crossing the reading line drives the photo (on touch always, on desktop when not hovering)
   let tick = false;
   const nearest = () => {
     tick = false;
-    if (hovering) return;
+    if (hovering || locked) return;
     const line = innerHeight * (fine.matches ? .5 : .66); let best = rows[0], bd = 1e9;
     rows.forEach(r => { const rc = r.getBoundingClientRect(); const d = Math.abs(rc.top + Math.min(rc.height, 90) / 2 - line); if (d < bd) { bd = d; best = r; } });
     activate(best.dataset.k);
@@ -54,19 +59,21 @@
 
   // cover lines jump into the index and open the row
   $$("[data-go]").forEach(a => a.addEventListener("click", () => {
-    const r = rows.find(x => x.dataset.k === a.dataset.go); const b = r.querySelector(".row-b");
-    if (b.getAttribute("aria-expanded") !== "true") b.click();
-    hovering = false; activate(r.dataset.k);
+    const r = rows.find(x => x.dataset.k === a.dataset.go);
+    choose(r);
+    requestAnimationFrame(() => r.querySelector(".row-b").focus({ preventScroll: true }));
   }));
 
   // enquiry
   const sel = $("#f-dest");
   $$("[data-dest]").forEach(a => a.addEventListener("click", () => { sel.value = a.dataset.dest; }));
-  $("#form").addEventListener("submit", e => { e.preventDefault(); $(".form-msg").hidden = false; });
+  // preview form: nothing is sent and nothing goes into the URL
+  const form = $("#form"); form.querySelector("button[type=submit]").disabled = false;
+  form.addEventListener("submit", e => { e.preventDefault(); $(".form-msg").hidden = false; });
 
   // reveals
   if (!reduce && "IntersectionObserver" in window) {
-    const els = $$(".index-head > *, .essay-head > *, .g, .how-head > *, .how-cols, .co-head > *, .co > div, .mate, .ask-head > *");
+    const els = $$(".index-head > *, .essay-head > *, .g, .how-head > *, .svc li, .co-head > *, .co > div, .mate, .ask-head > *");
     els.forEach(el => el.classList.add("rv"));
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
     els.forEach(el => io.observe(el));

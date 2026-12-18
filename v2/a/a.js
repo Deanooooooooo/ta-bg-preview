@@ -36,7 +36,9 @@
       t.tabIndex = k === i ? 0 : -1;
       const bar = t.querySelector("i"); bar.replaceWith(bar.cloneNode()); // restart fill
     });
-    if (user && matchMedia("(max-width: 640px)").matches) tabs[i].scrollIntoView({ inline: "nearest", block: "nearest", behavior: reduce ? "auto" : "smooth" });
+    // keep the active name centred in its own row (never scrolls the page)
+    const row = tabs[i].parentElement;
+    if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: tabs[i].offsetLeft - row.offsetLeft - (row.clientWidth - tabs[i].offsetWidth) / 2, behavior: reduce || !user && document.hidden ? "auto" : "smooth" });
     loop();
   };
   const loop = () => { clearTimeout(timer); if (!paused && !hold) timer = setTimeout(() => show(i + 1), DUR); };
@@ -83,11 +85,14 @@
   // enquiry links prefill the destination
   const sel = $("#f-dest");
   $$("[data-dest]").forEach(a => a.addEventListener("click", () => { sel.value = a.dataset.dest; }));
-  $("#form").addEventListener("submit", e => { e.preventDefault(); const m = $(".form-msg"); m.hidden = false; });
+  // preview form: nothing is sent and nothing goes into the URL
+  const form = $("#form"), sendBtn = form.querySelector("button[type=submit]");
+  sendBtn.disabled = false;
+  form.addEventListener("submit", e => { e.preventDefault(); $(".form-msg").hidden = false; });
 
   // quiet reveals
   if (!reduce && "IntersectionObserver" in window) {
-    const els = $$(".intro-inner > *, .dest-head > *, .how-copy > *, .stages > div, .agency-head > *, .ledger > div, .person, .ask-panel > *");
+    const els = $$(".dest-head > *, .how-copy > *, .services > li, .agency-head > *, .ledger > div, .person, .ask-panel > *");
     els.forEach(el => el.classList.add("rv"));
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
     els.forEach(el => io.observe(el));
