@@ -508,3 +508,42 @@ h1, h2, h3 { font-weight: 300; font-variation-settings: "opsz" 72; }
   .foot-credits { font-size: 13px; }
 }
 @media (max-width: 380px) { .insp-tile--half .insp-line { font-size: 14px; } }
+
+/* ---- Dark lower half (18.12, Dean): everything below the destination photos sits on a warm near-black, light type, brass accents ---- */
+.insp, .how, .agency, .ask, .foot {
+  --paper: #0e1112; --paper-2: #131718; --ink: #efe9df; --ink-2: rgba(239, 233, 223, .64);
+  --rule: rgba(239, 233, 223, .13); --brass: #c6a66f; --lagoon: #8fc3bd;
+  color: var(--ink);
+}
+.insp, .how, .foot { background: var(--paper); }
+.agency { background: var(--paper-2); }
+.ask { background: #0b0d0e; }
+.foot { border-top-color: var(--rule); }
+.foot-credits { color: rgba(239, 233, 223, .46); }
+.foot-credits a:hover, .contact dd a:hover { color: var(--brass); }
+.insp-head > p:last-child, .stages dd, .agency-head > p:last-child, .ask-lead { color: var(--ink-2); }
+.portrait-mono, .portrait-mono--office { background: #1b2022; border-color: rgba(198, 166, 111, .4); color: var(--brass); }
+.portrait-mono--office::before { border-color: rgba(198, 166, 111, .6); }
+.btn--dark { color: #0e1112; background: var(--light); border-color: var(--light); }
+.btn--dark:hover { background: transparent; color: var(--light); }
+/* enquiry: dark glass panel over the photo */
+.ask-panel { background: rgba(12, 16, 18, .62); border: 1px solid rgba(255, 255, 255, .14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10); -webkit-backdrop-filter: blur(24px) saturate(1.1); backdrop-filter: blur(24px) saturate(1.1); }
+.f input, .f select, .f textarea { color: var(--ink); border-bottom-color: rgba(239, 233, 223, .28); }
+.f input:focus, .f select:focus, .f textarea:focus { border-bottom-color: var(--brass); box-shadow: 0 1px 0 var(--brass); }
+.f input::placeholder, .f textarea::placeholder { color: rgba(239, 233, 223, .38); }
+.f select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23efe9df'/%3E%3C/svg%3E"); }
+.f select option { color: #1a1f22; }
+.form-note { border-bottom-color: var(--rule); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .ask-panel { background: rgba(12, 16, 18, .94); } }
+@media (max-width: 640px) {
+  .ask { background: #0b0d0e; }
+  .ask-panel { background: rgba(14, 17, 18, .97); }
+}
+.insp-flag { color: #0e1112; }
+/* scrolled nav: dark glass capsule (matches the dark lower half), white logo */
+.top.is-solid { background: rgba(14, 17, 18, .72); color: var(--light); border: 1px solid rgba(255, 255, 255, .14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); }
+.top.is-solid .mark-logo--white { opacity: 1; }
+.top.is-solid .mark-logo--ink { opacity: 0; }
+.top.is-solid .top-cta:hover { background-color: var(--light) !important; color: #0e1112; }
+.menu-open .top.is-solid .mark-logo--white { opacity: 0; }
+.menu-open .top.is-solid .mark-logo--ink { opacity: 1; }
