@@ -36,14 +36,14 @@ h1,h2,h3,.brand {font:400 1em/1.08 var(--display);letter-spacing:-.018em}
 h2 {font-size:clamp(46px,5.4vw,88px)}
 h3 {font-size:clamp(28px,2.3vw,40px)}
 p {color:var(--text)}
-.label {font:650 11px/1.5 Manrope,sans-serif; text-transform:uppercase; letter-spacing:.19em; color:var(--brass)}
+.label {font:600 12.5px/1.5 Manrope,sans-serif; text-transform:uppercase; letter-spacing:.14em; color:var(--brass)}
 .line-link {display:inline-flex;align-items:center;gap:15px; border-bottom:1px solid; padding-block:6px; font-size:14px; font-weight:600}
 
 /* Masthead and terrace */
 header {display:flex;align-items:center;position:relative;padding-inline:var(--pad);height:90px;gap:clamp(26px,3vw,60px);z-index:3}
 .identity {position:absolute; left:50%; transform:translateX(-50%)}
 .brand {display:inline-flex;flex-direction:column;align-items:center;gap:8px;font-size:34px;line-height:1; white-space:nowrap}
-.brand small {font:600 9px/1.2 Manrope,sans-serif;letter-spacing:.185em;text-transform:uppercase}
+.brand small {font:600 11px/1.2 Manrope,sans-serif;letter-spacing:.185em;text-transform:uppercase}
 nav {display:contents}
 header a:not(.identity) {font:600 12px/1.2 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase}
 nav a:nth-child(3) {margin-left:auto}
@@ -93,7 +93,7 @@ article[data-place="alps"] img {object-position:center 38%}
 }
 .caption {margin-top:26px}
 .caption h3 {font-size:clamp(36px,4.3vw,72px);margin:7px 0 13px}
-.caption .enq {margin-top:20px;align-self:flex-start;color:var(--brass);font-family:Manrope,sans-serif}
+.caption .enq {margin-top:20px;align-self:flex-start;color:var(--brass);font-family:Manrope,sans-serif;font-size:15px}
 .ledger .arrow {transform:rotate(-45deg)}
 .caption p:not(.label) {max-width:100%}
 .best {display:flex;gap:8px 18px;font:500 14px/1.5 Manrope,sans-serif;color:var(--brass)}
@@ -131,14 +131,14 @@ dt {font-size:14px;color:var(--text);overflow-wrap:anywhere}
 .note {display:block;margin-top:8px;font-size:14px;font-style:italic;color:var(--text)}
 .pending {margin-top:26px;font-style:italic;font-size:15px}
 .pending::before {content:"";display:inline-block;width:7px;height:7px;border:1px solid var(--brass);transform:rotate(45deg);margin:0 12px 2px 2px;vertical-align:middle}
-.form-note {font:650 11px/1.5 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.form-note {font:600 12.5px/1.5 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);padding-bottom:12px;border-bottom:1px solid var(--rule)}
 .plates {display:grid;grid-template-columns:1fr;gap:20px}
 .plates figure {display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:center}
 .plates figure div {width:64px;height:64px;display:grid;place-items:center;background:#ebe6db;border:1px solid var(--rule);font:400 24px/1 var(--display);letter-spacing:-.01em;color:#8f795c}
 .plates .office div::before {content:"";width:24px;height:18px;border:1px solid #8f795c;border-top-width:5px}
 .plates figcaption {display:grid;gap:4px}
 .plates strong {font:400 25px/1.2 var(--display);letter-spacing:-.01em}
-.plates figcaption span {font:650 11px/1.4 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
+.plates figcaption span {font:600 12.5px/1.4 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
 .contact {grid-template-columns:35% 54%;grid-template-rows:auto 1fr;row-gap:48px}
 .intro p {margin-top:26px;max-width:28em}
 form {grid-column:2;grid-row:1/3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
@@ -153,7 +153,7 @@ textarea {resize:vertical}
 #notice:empty {display:none}
 footer {padding:60px 0;display:flex;align-items:center;justify-content:space-between;gap:18px;font-size:13px}
 footer .brand {font-size:29px}
-footer .brand small {font-size:8px}
+footer .brand small {font-size:10px}
 
 @media (max-width:1180px) {
   .rail {padding-inline:3vw}
@@ -214,19 +214,19 @@ footer .brand small {font-size:8px}
   .wrap {width:88%}
   header {height:70px}
   .brand {font-size:clamp(20px,6.1vw,28px);gap:6px}
-  .brand small {font-size:10px;letter-spacing:.2em}
+  .brand small {font-size:11px;letter-spacing:.2em}
   header a.ask:not(.identity) {font-size:12px;padding:5px 0}
   .hero {height:auto;display:flex;flex-direction:column}
   .hero-fig picture {position:static}
-  .hero-type {position:static;order:-1;padding:6px 6vw 18px;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+  .hero-type {position:static;order:-1;padding:22px 6vw 18px;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
   .hero-fig {position:relative;height:clamp(250px,min(52svh,120vw),560px)}
-  .hero-cap {left:6vw;padding:9px 12px 0;font-size:10px}
+  .hero-cap {left:6vw;right:6vw;padding:9px 12px 0;font-size:11.5px;letter-spacing:.1em}
   h1 {font-size:clamp(38px,11.6vw,54px);margin:0}
   h1 br {display:none}
   .hero .line-link {font-size:12px;gap:6px}
   .hero .arrow {width:17px}
   #calendar {padding-top:32px}
-  #cal-title {font-size:11px;letter-spacing:.18em}
+  #cal-title {font-size:12px;letter-spacing:.18em}
   .rail {padding:9px 0 7px;gap:0}
   .rail button {width:45px}
   .rail .arrow {width:20px}
@@ -240,7 +240,7 @@ footer .brand small {font-size:8px}
   .spread article:nth-child(even) .caption {margin-left:7%}
   .caption {margin-top:21px}
   .caption h3 {font-size:clamp(32px,8.5vw,41px);margin:7px 0 10px}
-  .caption .best {font-size:13px;margin-top:16px;padding-top:12px}
+  .caption .best {font-size:14px;margin-top:16px;padding-top:12px}
   .other {margin-top:48px}
   summary {font-size:21px}
   .other button {flex-direction:column;gap:6px}
@@ -284,3 +284,6 @@ footer .brand small {font-size:8px}
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* Bulgarian locl forms off on every element (the font shorthand would otherwise reset it) */
+*, *::before, *::after { font-feature-settings: "locl" 0 !important; }
