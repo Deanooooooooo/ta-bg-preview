@@ -407,3 +407,15 @@ h1, h2, h3 { font-weight: 300; font-variation-settings: "opsz" 72; }
   .ledger dd.member img { width: 96px; }
 }
 .nw { white-space: nowrap; }
+
+/* ---- hotel partners (Niki 18.12): official logos, recoloured to ink; one <li> per brand, --h balances optical weight ---- */
+.partners { padding: clamp(72px, 8vw, 128px) var(--pad); border-top: 1px solid var(--rule); text-align: center; }
+.partners-head h2 { font-size: clamp(36px, 4.2vw, 64px); line-height: 1.04; }
+.partners-head p { color: var(--ink-2); max-width: 30em; margin: 16px auto 0; text-wrap: balance; }
+.partners-list { list-style: none; margin: clamp(48px, 5.6vw, 80px) auto 0; padding: 0; max-width: 1120px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 40px clamp(56px, 7vw, 120px); }
+.partners-list li { line-height: 0; }
+.partners-list img { height: var(--h); width: auto; opacity: .82; }
+@media (max-width: 640px) {
+  .partners-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; gap: 44px 20px; }
+  .partners-list img { height: calc(var(--h) * .82); }
+}
