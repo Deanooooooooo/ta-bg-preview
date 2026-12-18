@@ -378,3 +378,32 @@ h1, h2, h3 { font-weight: 300; font-variation-settings: "opsz" 72; }
 .frame-line { margin-top: 14px; font-size: clamp(17px, 1.25vw, 20px); max-width: none; }
 .frame-season { margin-top: 16px; }
 .frame .link { margin-top: 18px; }
+
+/* ---- Niki's material (18.12): logo (his PNG, recoloured only), IATA TIDS, VITA membership badge, contacts ---- */
+.mark { display: grid; justify-items: center; gap: 0; }
+.mark-logo { grid-area: 1 / 1; height: 46px; width: auto; transition: opacity .5s var(--ease); }
+.mark-logo--white { filter: drop-shadow(0 1px 8px rgba(4, 12, 16, .32)); }
+.mark-logo--ink { opacity: 0; }
+.top.is-solid .mark-logo--white, .menu-open .top .mark-logo--white { opacity: 0; }
+.top.is-solid .mark-logo--ink, .menu-open .top .mark-logo--ink { opacity: 1; }
+.foot-mark { line-height: 0; }
+.foot-mark img { height: clamp(64px, 6.4vw, 96px); width: auto; }
+.ledger dd.member { display: flex; align-items: center; gap: 22px; }
+.ledger dd.member img { width: 116px; height: auto; flex: none; }
+.contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; margin: 40px 0 0; }
+.contact div { display: grid; gap: 4px; align-content: start; }
+.contact dt { font: 500 12px/1.5 var(--label); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); }
+.contact dd { margin: 0; font-size: 17px; line-height: 1.5; }
+.contact dd a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.contact dd a:hover { color: var(--lagoon); }
+@media (max-width: 980px) {
+  .mark { justify-items: start; }
+  .mark-logo { height: 38px; }
+}
+@media (max-width: 640px) {
+  .mark-logo { height: 34px; }
+  .contact { grid-template-columns: 1fr; gap: 16px; }
+  .ledger dd.member { gap: 16px; }
+  .ledger dd.member img { width: 96px; }
+}
+.nw { white-space: nowrap; }
