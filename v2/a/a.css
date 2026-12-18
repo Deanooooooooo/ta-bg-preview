@@ -707,3 +707,5 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
   .insp-feat-season span { color: rgba(239, 233, 223, .5); }
   .insp-feat-cta { color: var(--gold); }
 }
+.foot-by { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: color .35s var(--ease), background-size .45s var(--ease); }
+.foot-by:hover, .foot-by:focus-visible { color: var(--gold); background-size: 100% 1px; }
