@@ -1,6 +1,8 @@
 // Probe A: hero reel (crossfade + names), sticky destination frames, chapter strip, header, menu, form.
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const EN = document.documentElement.lang === "en";
+  const T = EN ? { open: "Close", menu: "Menu", pause: "Pause the slideshow", play: "Play the slideshow" } : { open: "Затвори", menu: "Меню", pause: "Спрете смяната на кадрите", play: "Пуснете смяната на кадрите" };
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   // header solid after hero
@@ -16,7 +18,7 @@
 
   // menu
   const btn = $(".menu-btn"), menu = $("#menu");
-  const setMenu = (open) => { menu.hidden = !open; btn.setAttribute("aria-expanded", open); btn.textContent = open ? "Затвори" : "Меню"; document.documentElement.classList.toggle("menu-open", open); document.body.style.overflow = open ? "hidden" : ""; };
+  const setMenu = (open) => { menu.hidden = !open; btn.setAttribute("aria-expanded", open); btn.textContent = open ? T.open : T.menu; document.documentElement.classList.toggle("menu-open", open); document.body.style.overflow = open ? "hidden" : ""; };
   btn.addEventListener("click", () => setMenu(menu.hidden));
   $$("#menu a").forEach(a => a.addEventListener("click", () => setMenu(false)));
   addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { setMenu(false); btn.focus(); } });
@@ -45,7 +47,7 @@
       if (d) { e.preventDefault(); show(i + d, true); tabs[i].focus(); }
     });
   });
-  const setPaused = (p) => { paused = p; hero.classList.toggle("is-paused", p); pause.setAttribute("aria-pressed", p); pause.querySelector(".sr").textContent = p ? "Пуснете смяната на кадрите" : "Спрете смяната на кадрите"; loop(); };
+  const setPaused = (p) => { paused = p; hero.classList.toggle("is-paused", p); pause.setAttribute("aria-pressed", p); pause.querySelector(".sr").textContent = p ? T.play : T.pause; loop(); };
   pause.addEventListener("click", () => setPaused(!paused));
   reel.addEventListener("focusin", () => { hold = true; hero.classList.add("is-paused"); loop(); });
   reel.addEventListener("focusout", () => { hold = false; hero.classList.toggle("is-paused", paused); loop(); });

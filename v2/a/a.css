@@ -276,3 +276,6 @@ html:not(.js) .strip { display: none; }
 .top { transition: background-color .5s var(--ease), color .5s var(--ease), padding .5s var(--ease), transform .55s var(--ease); }
 .top.is-hidden { transform: translateY(-100%); }
 .menu-open .top { transform: none; }
+
+.top-nav .lang { opacity: .8; }
+.top-nav .lang:hover { opacity: 1; }
