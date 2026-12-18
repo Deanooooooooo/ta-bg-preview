@@ -14,7 +14,8 @@
     dubai:      {mask:'dubai', water:2, wp:[.737,1,.7,1], bounds:[0,.72,1,1]},
     bhutan:     {mask:'ridge', mist:1, sky:.036, bounds:[.45,0,1,.95], mobileMask:1},
     punakha:    {mask:'valley', mist:2, sky:.036, bounds:[0,0,1,.68], mobileMask:1},
-    borabora:   {mask:'borabora', water:1, wp:[.72,1.15,1.1,1], bounds:[0,.7,1,1]},
+    borabora:   {mask:'borabora-hero', water:1, wp:[.715,1.1,1.05,1], bounds:[0,.7,1,1], mobileMask:1},
+    'insp-borabora': {mask:'borabora', water:1, wp:[.72,1.15,1.1,1], bounds:[0,.7,1,1]},
     mauritius:  {mask:'mauritius', water:2, wp:[.4,2,1.5,.9], bounds:[0,.38,1,1]},
     stmoritz:   {mask:'stmoritz', water:2, wp:[.49,2.2,1.5,.9], bounds:[0,.47,1,1]},
     courchevel: {snow:.9, bounds:[0,0,1,1]},
@@ -307,7 +308,9 @@
     }
     add(document.querySelector('.insp-feat'), 'punakha', 'feat', () => 1);
     for (const tile of document.querySelectorAll('.insp-tile')) {
-      const img = tile.querySelector('img'), key = img && (img.getAttribute('src').match(/insp-([a-z]+)-/)||[])[1];
+      const img = tile.querySelector('img'), name = img && (img.getAttribute('src').match(/insp-([a-z]+)-/)||[])[1];
+      // a tile keeps its own mask when the hero shows the same place in another crop
+      const key = SCENES['insp-'+name] ? 'insp-'+name : name;
       add(tile, key, 'tile', function () { return hover.matches ? (this.hover ? 3 : 0) : 1; });
     }
     const canvas = document.createElement('canvas');
@@ -372,7 +375,7 @@
       interval = small ? 32 : 16;
       let mask = null;
       if (fx.mask) {
-        const file = fx.mask+(mobile && fx.mobileMask ? '-m' : '')+'.png?v=25';
+        const file = fx.mask+(mobile && fx.mobileMask ? '-m' : '')+'.png?v=26';
         if (!masks.has(file)) {
           const image = new Image();
           image.src = new URL(file,base);

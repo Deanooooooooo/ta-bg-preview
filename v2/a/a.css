@@ -336,7 +336,7 @@ h1, h2, h3 { font-weight: 300; font-variation-settings: "opsz" 72; }
   .hero-copy { bottom: 78px; }
 }
 
-/* ---- Hero glass panel (18.12, v7): the copy sits in one frosted card so it reads on any photo (Kyoto maples, Santorini walls) ---- */
+/* ---- Hero glass panel (18.12, v7): the copy sits in one frosted card so it reads on any photo (Kyoto maples, Bora Bora clouds) ---- */
 .hero-copy { left: var(--pad); right: auto; width: min(760px, calc(100% - 2 * var(--pad))); padding: clamp(28px, 3.2vw, 46px) clamp(28px, 3.4vw, 50px) clamp(30px, 3.2vw, 44px); border-radius: 28px; background: rgba(14, 24, 28, .26); border: 1px solid rgba(255, 255, 255, .20); -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2); bottom: clamp(96px, 12vh, 128px); }
 .hero-copy::before { content: none; }
 .hero h1 { font-size: clamp(54px, 6.4vw, 108px); max-width: none; }
@@ -488,7 +488,8 @@ h1, h2, h3 { font-weight: 300; font-variation-settings: "opsz" 72; }
 @media (max-width: 980px) {
   .insp-feat { display: block; min-height: 0; overflow: visible; background: none; color: var(--ink); }
   .insp-feat::before { content: none; }
-  .insp-feat-pic { position: relative; inset: auto; height: auto; aspect-ratio: 3 / 2; }
+  /* full width before the photo arrives: the link keeps justify-items: end, which would shrink an empty picture to 0 x 0 */
+  .insp-feat-pic { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 3 / 2; }
   .insp-feat-card { width: auto; margin: -84px 10px 0; padding: 24px 22px 26px; border-radius: 24px; background: rgba(246, 241, 232, .97); border-color: rgba(255, 255, 255, .6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6); }
   .insp-flag { background: var(--lagoon); color: var(--light); margin-bottom: 16px; }
   .insp-feat .insp-where { color: var(--brass); }

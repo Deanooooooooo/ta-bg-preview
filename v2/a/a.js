@@ -27,7 +27,7 @@
   const slides = $$(".slide"), tabs = $$(".reel-names button"), reel = $(".reel"), pause = $(".reel-pause");
   const DUR = 7000, FADE = 2200;
   // glass that takes on the destination: curated tint per photograph, read by the hero card, nav capsule and reel capsule
-  const TINT = { maldives: "8 54 60", santorini: "14 36 70", amalfi: "52 38 32", como: "20 40 40", kyoto: "56 26 20", alps: "26 36 52", dubai: "60 40 20", seychelles: "10 48 52", bhutan: "36 38 26" };
+  const TINT = { maldives: "8 54 60", borabora: "10 48 58", amalfi: "52 38 32", como: "20 40 40", kyoto: "56 26 20", alps: "26 36 52", dubai: "60 40 20", seychelles: "10 48 52", bhutan: "36 38 26" };
   const root = document.documentElement;
   let i = 0, timer = 0, paused = reduce, hold = false, left = DUR, started = 0, leaveT = 0;
   reel.style.setProperty("--dur", DUR + "ms");

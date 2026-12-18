@@ -1,5 +1,5 @@
 /* The reel normally zooms the whole picture. Keep the villa stationary. */
-.js .slide[data-key="maldives"].is-on img { animation: none; }
+.js .slide[data-key="maldives"].is-on img, .js .slide[data-key="borabora"].is-on img { animation: none; }
 /* fx.js copies the photo's own transform (reel zoom, frame parallax, hover zoom) onto the canvas every frame. */
 .pic > .travel-fx {
   position: absolute;
