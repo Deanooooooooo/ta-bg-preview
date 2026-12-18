@@ -72,7 +72,7 @@ p { margin: 0; }
 .slide .pic { position: absolute; inset: 0; }
 .js .slide.is-on img { animation: drift 9s linear both; }
 @keyframes drift { from { transform: scale(1.075); } to { transform: scale(1); } }
-.hero-shade { position: absolute; inset: 0; background: rgba(10, 13, 14, .40); }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8, 10, 12, .62) 0%, rgba(8, 10, 12, .30) 30%, rgba(8, 10, 12, 0) 58%), linear-gradient(to bottom, rgba(8, 10, 12, .26) 0, rgba(8, 10, 12, 0) 130px); }
 .hero-copy { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(104px, 13vh, 140px); max-width: 1180px; }
 .hero-copy .eyebrow { margin-bottom: 26px; }
 .hero h1 { font-size: clamp(56px, 8.4vw, 136px); line-height: .98; letter-spacing: -.012em; max-width: 10ch; text-wrap: balance; font-weight: 300; font-variation-settings: "opsz" 72; text-shadow: 0 1px 24px rgba(8, 10, 12, .35); }
@@ -117,7 +117,7 @@ html:not(.js) .reel { display: none; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: #101415; }
 .frame-pic { position: relative; min-height: 0; height: 100%; }
 .js .frame-pic img { transform: translateY(calc(var(--cover, 0) * -6%)) scale(calc(1.12 - .12 * var(--p, 1))); will-change: transform; }
-.stage::after { content: ""; position: absolute; inset: 0; z-index: 2; background: #0b0d0e; opacity: calc(var(--cover, 0) * .55); pointer-events: none; }
+.stage::after { content: ""; position: absolute; inset: 0; z-index: 2; background: #0b0d0e; opacity: calc(var(--cover, 0) * .35); pointer-events: none; }
 .frame-cap { position: relative; z-index: 1; padding: clamp(26px, 3.4vh, 40px) var(--pad) 74px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: 64px; align-items: end; background: #101415; }
 .frame-where { grid-column: 1; font: 500 12.5px/1 var(--label); letter-spacing: .24em; text-transform: uppercase; color: rgba(247, 243, 236, .7); margin-bottom: 14px; }
 .frame-name { grid-column: 1; font-size: clamp(52px, 8vw, 132px); line-height: .92; letter-spacing: -.03em; text-wrap: balance; }
