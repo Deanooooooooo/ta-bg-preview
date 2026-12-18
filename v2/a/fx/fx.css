@@ -1,0 +1,19 @@
+/* The reel normally zooms the whole picture. Keep the villa stationary. */
+.js .slide[data-key="maldives"].is-on img { animation: none; }
+.pic > .travel-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: travel-fx-in 1.15s ease-out both;
+}
+@keyframes travel-fx-in { from { opacity: 0; } to { opacity: 1; } }
+.js #d-bhutan .travel-fx {
+  transform: translateY(calc(var(--cover, 0) * -6%)) scale(calc(1.12 - .12 * var(--p, 1)));
+}
+.insp-feat .travel-fx { transition: transform 1.6s var(--ease); }
+.insp-feat:hover .travel-fx { transform: scale(1.035); }
+@media (prefers-reduced-motion: reduce) {
+  .travel-fx { display: none; }
+}
