@@ -606,3 +606,89 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
 @media (prefers-reduced-motion: reduce) { .menu:not([hidden]) nav a { animation: none; } }
 .menu { overflow-y: auto; }
 @media (max-height: 680px) { .menu { justify-content: flex-start; padding-top: 108px; gap: 28px; } .menu nav a { padding: 10px 0; font-size: 24px; } .menu nav a[hreflang] { margin-top: 14px; padding-top: 20px; } }
+
+/* ---- Motion polish + liquid-glass enquiry (18.12, probe A v20). Astra's rules: interfaces 0.8-1.2 s, photographs 1.8-2.4 s, long soft deceleration, one movement at a time, reduced motion = static ---- */
+:root { --glass: 8 54 60; --dissolve: cubic-bezier(.45, .05, .2, 1); }
+/* hero reel: the incoming photograph dissolves in over the outgoing one, with a brief soft luminous lift; the slow drift carries on without a jump */
+.hero-slides { z-index: 0; }
+.slide { transition: none; z-index: 0; }
+.slide.is-leaving { opacity: 1; z-index: 1; }
+.slide.is-on { opacity: 1; z-index: 2; }
+.hero-slides.is-moved .slide.is-on { animation: dissolve 2.2s var(--dissolve) both; }
+@keyframes dissolve { 0% { opacity: 0; filter: brightness(1.2) saturate(.86); } 60% { filter: brightness(1.06) saturate(.96); } 100% { opacity: 1; filter: none; } }
+.js .slide.is-on img, .js .slide.is-leaving img { animation: drift 11.5s cubic-bezier(.3, .1, .3, 1) both; }
+@keyframes drift { from { transform: scale(1.06); } to { transform: scale(1); } }
+/* glass that takes on the destination */
+.hero-copy { background-color: rgb(var(--glass) / .30); transition: background-color 1.2s var(--ease); }
+.top:not(.is-solid), .reel { background-color: rgb(var(--glass) / .20); }
+.reel { transition: background-color 1.2s var(--ease); }
+.top { transition: background-color 1.2s var(--ease), border-color .5s var(--ease), color .5s var(--ease), padding .5s var(--ease), transform .55s var(--ease); }
+/* the gold clock under the active destination name */
+.reel-names button[aria-selected="true"] i { height: 1.5px; background: rgba(214, 191, 145, .28); }
+.reel-names button[aria-selected="true"] i::after { background: var(--gold); }
+/* gold catching the light: a soft reflection masked to each hotel mark */
+.partners-list li { position: relative; }
+.partners-list li::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(100deg, rgba(255, 250, 236, 0) 36%, rgba(255, 250, 236, .55) 45%, #fffaf0 50%, rgba(255, 250, 236, .55) 55%, rgba(255, 250, 236, 0) 64%) 100% 0 / 300% 100% no-repeat; -webkit-mask: var(--logo) center / 100% 100% no-repeat; mask: var(--logo) center / 100% 100% no-repeat; }
+.partners-list.is-lit li::after { animation: sheen 2.4s cubic-bezier(.4, 0, .2, 1) var(--d, 0s) both; }
+@keyframes sheen { 0% { opacity: 1; background-position: 100% 0; } 100% { opacity: 1; background-position: 0 0; } }
+
+/* the destination follows you: its photograph crossfades in behind the enquiry and settles into a softer evening light */
+.ask-pic { z-index: 0; }
+.ask-panel { z-index: 1; }
+.ask-pic::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to left, rgba(9, 11, 14, .34), rgba(9, 11, 14, .06) 58%, rgba(9, 11, 14, 0)), linear-gradient(to top, rgba(9, 11, 14, .3), rgba(9, 11, 14, 0) 42%); }
+.ask-dest { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #101415; opacity: 0; filter: saturate(.95) brightness(.95); transition: opacity 1.8s var(--dissolve), filter 2.4s var(--dissolve); }
+.ask-dest.is-on { opacity: 1; filter: saturate(.8) brightness(.74) sepia(.16) contrast(1.04); }
+.ask-dest img { width: 100%; height: 100%; object-fit: cover; }
+
+/* enquiry panel: liquid glass, like the hero card */
+.ask-panel { isolation: isolate; border-radius: 28px; background: linear-gradient(165deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, .045) 34%, rgba(255, 255, 255, .02) 100%), rgba(14, 18, 22, .40); border: 1px solid rgba(255, 255, 255, .16); border-top-color: rgba(255, 255, 255, .38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), inset 0 28px 56px -36px rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(30px) saturate(1.35) brightness(.8); backdrop-filter: blur(30px) saturate(1.35) brightness(.8); padding: clamp(40px, 4vw, 60px); }
+.ask-panel::before { content: ""; position: absolute; top: -1px; left: 36px; right: 36px; height: 1px; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .85) 30%, rgba(255, 246, 226, .9) 60%, rgba(255, 255, 255, 0)); pointer-events: none; }
+.ask-panel h2 { margin: 20px 0 16px; }
+.ask-lead { color: rgba(239, 233, 223, .8); }
+.ask .eyebrow { color: #cbb486; }
+.form { margin-top: 30px; gap: 22px 16px; }
+.form-note { font: 500 11.5px/1.5 var(--label); letter-spacing: .2em; color: rgba(214, 191, 145, .9); padding: 0 0 2px; border: 0; }
+.f { gap: 10px; }
+.f span { font: 500 11.5px/1 var(--label); letter-spacing: .22em; color: rgba(239, 233, 223, .78); padding-left: 2px; }
+.f input, .f select, .f textarea { font: 300 18px/1.35 var(--text); color: var(--ink); background-color: rgba(255, 255, 255, .065); border: 1px solid rgba(255, 255, 255, .15); border-radius: 14px; padding: 14px 16px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); transition: border-color .8s var(--ease), box-shadow .8s var(--ease), background-color .8s var(--ease); }
+.f textarea { min-height: 96px; }
+.f select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23d6bf91' stroke-width='1.3'/%3E%3C/svg%3E"); background-position: right 18px center; background-repeat: no-repeat; padding-right: 44px; cursor: pointer; }
+.f input:hover, .f select:hover, .f textarea:hover { border-color: rgba(255, 255, 255, .26); }
+.f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: rgba(214, 191, 145, .72); background-color: rgba(255, 255, 255, .09); box-shadow: 0 0 0 4px rgba(214, 191, 145, .13), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.f input::placeholder, .f textarea::placeholder { color: rgba(239, 233, 223, .44); }
+.f input:-webkit-autofill { -webkit-text-fill-color: var(--ink); box-shadow: inset 0 0 0 100px #262a2d; caret-color: var(--ink); }
+.form .btn { justify-self: start; margin-top: 10px; padding: 19px 38px; border-radius: 999px; background: var(--gold); border-color: var(--gold); color: #17130c; letter-spacing: .2em; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45); transition: background-color .8s var(--ease), border-color .8s var(--ease); }
+.form .btn:hover { background: #e7d5ae; border-color: #e7d5ae; color: #17130c; }
+.form-msg { color: #e6d3a8; }
+.contact { margin: 34px 0 0; padding: 22px 24px; border: 1px solid rgba(255, 255, 255, .10); border-top-color: rgba(255, 255, 255, .2); border-radius: 18px; background: rgba(255, 255, 255, .035); gap: 18px 28px; }
+.contact dt { font-size: 11.5px; letter-spacing: .22em; color: rgba(214, 191, 145, .9); }
+.contact dd { font-size: 16.5px; color: var(--ink); }
+.contact dd a { text-decoration-color: rgba(214, 191, 145, .5); }
+.contact .pending { color: rgba(239, 233, 223, .62); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .ask-panel { background: rgba(16, 20, 24, .9); } }
+/* desktop: the photograph holds still at full frame behind the section and the glass panel sits left, as in the hero, so each destination's subject stays in view on the right */
+@media (min-width: 981px) {
+  .ask { display: flow-root; min-height: 100vh; min-height: 100svh; padding: 0; }
+  .ask-pic { position: sticky; inset: 0 auto auto; height: 100vh; height: 100svh; }
+  .ask-panel { margin: calc(-100svh + clamp(80px, 9vw, 120px)) 0 clamp(56px, 7vw, 110px) var(--pad); width: min(640px, 54%); }
+  .ask-pic::after { background: linear-gradient(to right, rgba(9, 11, 14, .36), rgba(9, 11, 14, .08) 52%, rgba(9, 11, 14, 0) 70%), linear-gradient(to top, rgba(9, 11, 14, .28), rgba(9, 11, 14, 0) 40%); }
+  .ask-img img { object-position: 50% 64%; }
+}
+/* tablet and phone: the photograph holds still behind the page while the glass panel slides up over it */
+@media (max-width: 980px) {
+  .ask { display: flow-root; padding: 0; background: #0b0d0e; }
+  .ask-pic { position: sticky; inset: 0 auto auto; height: 100vh; height: 100svh; min-height: 0; }
+  .ask-pic::after { background: linear-gradient(to top, rgba(9, 11, 14, .5), rgba(9, 11, 14, 0) 50%), linear-gradient(to bottom, rgba(9, 11, 14, .25), rgba(9, 11, 14, 0) 120px); }
+  .ask-panel { margin: -58svh auto 14px; max-width: 640px; width: calc(100% - 28px); }
+}
+@media (max-width: 640px) {
+  .ask { background: #0b0d0e; }
+  .ask-panel { margin-top: -60svh; width: calc(100% - 20px); padding: 30px 22px 24px; border-radius: 26px; background: linear-gradient(165deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, .045) 34%, rgba(255, 255, 255, .02) 100%), rgba(14, 18, 22, .44); }
+  .ask-panel::before { left: 26px; right: 26px; }
+  .ask-panel h2 { font-size: clamp(36px, 10.4vw, 44px); }
+  .form { gap: 18px; margin-top: 24px; }
+  .f input, .f select, .f textarea { font-size: 17px; padding: 13px 15px; border-radius: 13px; }
+  .form .btn { justify-self: stretch; justify-content: center; margin-top: 6px; }
+  .contact { padding: 18px 18px; margin-top: 26px; }
+}
+@media (max-width: 640px) and (max-height: 600px) { .ask-panel { margin-top: -66svh; } }

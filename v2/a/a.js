@@ -23,14 +23,25 @@
   $$("#menu a").forEach(a => a.addEventListener("click", () => setMenu(false)));
   addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { setMenu(false); btn.focus(); } });
 
-  // hero reel
+  // hero reel: the new photograph dissolves in over the old one (old stays opaque underneath, so the light never dips)
   const slides = $$(".slide"), tabs = $$(".reel-names button"), reel = $(".reel"), pause = $(".reel-pause");
-  const DUR = 7000;
-  let i = 0, timer = 0, paused = reduce, hold = false;
+  const DUR = 7000, FADE = 2200;
+  // glass that takes on the destination: curated tint per photograph, read by the hero card, nav capsule and reel capsule
+  const TINT = { maldives: "8 54 60", santorini: "14 36 70", amalfi: "52 38 32", como: "20 40 40", kyoto: "56 26 20", alps: "26 36 52", dubai: "60 40 20", seychelles: "10 48 52", bhutan: "36 38 26" };
+  const root = document.documentElement;
+  let i = 0, timer = 0, paused = reduce, hold = false, left = DUR, started = 0, leaveT = 0;
   reel.style.setProperty("--dur", DUR + "ms");
+  const tint = () => root.style.setProperty("--glass", TINT[slides[i].dataset.key] || "12 30 38");
   const show = (n, user) => {
+    const prev = i;
     i = (n + slides.length) % slides.length;
-    slides.forEach((s, k) => s.classList.toggle("is-on", k === i));
+    if (i !== prev) {
+      slides.forEach((s, k) => { s.classList.toggle("is-on", k === i); s.classList.toggle("is-leaving", k === prev && !reduce); });
+      slides[0].parentElement.classList.add("is-moved");
+      clearTimeout(leaveT);
+      leaveT = setTimeout(() => slides[prev].classList.remove("is-leaving"), FADE + 200);
+    }
+    tint();
     tabs.forEach((t, k) => {
       t.setAttribute("aria-selected", k === i);
       t.tabIndex = k === i ? 0 : -1;
@@ -39,9 +50,16 @@
     // keep the active name centred in its own row (never scrolls the page)
     const row = tabs[i].parentElement;
     if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: tabs[i].offsetLeft - row.offsetLeft - (row.clientWidth - tabs[i].offsetWidth) / 2, behavior: reduce || !user && document.hidden ? "auto" : "smooth" });
+    left = DUR; started = 0; clearTimeout(timer); timer = 0;
     loop();
   };
-  const loop = () => { clearTimeout(timer); if (!paused && !hold) timer = setTimeout(() => show(i + 1), DUR); };
+  // one clock for the timer and the gold hairline: pausing keeps the time left, so the line and the change stay in step
+  const loop = () => {
+    const run = !paused && !hold;
+    hero.classList.toggle("is-paused", !run);
+    if (run && !timer) { started = performance.now(); timer = setTimeout(() => { timer = 0; show(i + 1); }, left); }
+    else if (!run && timer) { clearTimeout(timer); timer = 0; left = Math.max(0, left - (performance.now() - started)); }
+  };
   tabs.forEach((t, k) => {
     t.addEventListener("click", () => show(k, true));
     t.addEventListener("keydown", e => {
@@ -49,14 +67,17 @@
       if (d) { e.preventDefault(); show(i + d, true); tabs[i].focus(); }
     });
   });
-  const setPaused = (p) => { paused = p; hero.classList.toggle("is-paused", p); pause.setAttribute("aria-pressed", p); pause.querySelector(".sr").textContent = p ? T.play : T.pause; loop(); };
+  const setPaused = (p) => { paused = p; pause.setAttribute("aria-pressed", p); pause.querySelector(".sr").textContent = p ? T.play : T.pause; loop(); };
   pause.addEventListener("click", () => setPaused(!paused));
-  reel.addEventListener("focusin", () => { hold = true; hero.classList.add("is-paused"); loop(); });
-  reel.addEventListener("focusout", () => { hold = false; hero.classList.toggle("is-paused", paused); loop(); });
-  document.addEventListener("visibilitychange", () => { hold = document.hidden; loop(); });
+  // reasons to hold: keyboard focus in the reel, hidden tab, hero off screen
+  const holds = { focus: false, tab: false, off: false };
+  const setHold = (k, v) => { holds[k] = v; hold = holds.focus || holds.tab || holds.off; loop(); };
+  reel.addEventListener("focusin", () => setHold("focus", true));
+  reel.addEventListener("focusout", () => setHold("focus", false));
+  document.addEventListener("visibilitychange", () => setHold("tab", document.hidden));
+  tint();
   setPaused(reduce);
-  // stop the reel when the hero is off screen
-  new IntersectionObserver(([e]) => { hold = !e.isIntersecting; loop(); }).observe(hero);
+  new IntersectionObserver(([e]) => setHold("off", !e.isIntersecting)).observe(hero);
 
   // destination frames: --p = how far the frame has slid in, --cover = how far the next one covers it
   const frames = $$(".frame"), strip = $(".strip"), stripLinks = $$(".strip a"), dest = $(".dest");
@@ -84,9 +105,55 @@
   addEventListener("resize", req);
   measure();
 
-  // enquiry links prefill the destination
-  const sel = $("#f-dest");
-  $$("[data-dest]").forEach(a => a.addEventListener("click", () => { sel.value = a.dataset.dest; }));
+  // the destination follows you: enquiry links prefill the destination and carry its photograph into the enquiry
+  const sel = $("#f-dest"), ask = $(".ask"), askPic = $(".ask-pic");
+  const photo = {};
+  const srcOf = el => { const img = el && el.querySelector("img"); return img ? (img.currentSrc || img.src) : ""; };
+  $$("[data-dest]").forEach(a => { if (!photo[a.dataset.dest]) photo[a.dataset.dest] = a.closest(".frame, .insp-tile, .insp-feat"); });
+  let want = "", shown = "", askSeen = false;
+  const swap = () => {
+    if (want === shown) return;
+    shown = want;
+    const old = $$(".ask-dest", askPic);
+    if (!want) { old.forEach(l => { l.classList.remove("is-on"); setTimeout(() => l.remove(), reduce ? 0 : 2000); }); return; }
+    const layer = document.createElement("div");
+    layer.className = "ask-dest"; layer.setAttribute("aria-hidden", "true");
+    const img = new Image(); img.alt = ""; img.decoding = "async";
+    const pos = getComputedStyle(photo[sel.value] || document.body).getPropertyValue("--pos").trim();
+    if (pos) img.style.objectPosition = pos;
+    layer.append(img); askPic.append(layer);
+    const go = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+      layer.classList.add("is-on");
+      setTimeout(() => old.forEach(l => l.remove()), reduce ? 0 : 2000);
+    }));
+    img.onload = go; img.onerror = () => layer.remove();
+    img.src = want;
+  };
+  const pick = (v) => { want = srcOf(photo[v]); if (askSeen || reduce) swap(); };
+  // start the dissolve only once the enquiry is on screen, so the visitor sees it arrive
+  new IntersectionObserver(([e]) => { askSeen = e.isIntersecting; if (askSeen) swap(); }, { threshold: .25 }).observe(ask);
+  $$("[data-dest]").forEach(a => a.addEventListener("click", () => { sel.value = a.dataset.dest; pick(a.dataset.dest); }));
+  sel.addEventListener("change", () => pick(sel.value));
+
+  // gold catching the light: one broad reflection crosses the hotel marks once, when the row comes into view
+  const marks = $(".partners-list");
+  if (marks && !reduce && "IntersectionObserver" in window && CSS.supports("(mask-image: url(x)) or (-webkit-mask-image: url(x))")) {
+    const lis = $$("li", marks);
+    const arm = () => {
+      const r = marks.getBoundingClientRect();
+      lis.forEach(li => {
+        const img = li.querySelector("img"), b = li.getBoundingClientRect();
+        li.style.setProperty("--logo", `url("${img.currentSrc || img.src}")`);
+        li.style.setProperty("--d", (1.1 + (b.left - r.left) / Math.max(1, r.width) * 1.2).toFixed(2) + "s");
+      });
+    };
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect(); arm();
+      marks.classList.add("is-lit");
+    }, { threshold: .9 });
+    io.observe(marks);
+  }
   // preview form: nothing is sent and nothing goes into the URL
   const form = $("#form"), sendBtn = form.querySelector("button[type=submit]");
   sendBtn.disabled = false;
