@@ -73,7 +73,7 @@
 
   // reveals
   if (!reduce && "IntersectionObserver" in window) {
-    const els = $$(".index-head > *, .essay-head > *, .g, .how-head > *, .svc li, .co-head > *, .co > div, .mate, .ask-head > *");
+    const els = $$(".index-head > *, .g, .how-head > *, .svc li, .co-head > *, .co > div, .mate, .ask-head > *");
     els.forEach(el => el.classList.add("rv"));
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
     els.forEach(el => io.observe(el));

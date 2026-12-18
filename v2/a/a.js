@@ -66,15 +66,17 @@
     const vh = innerHeight;
     // each frame (li) scrolls normally; its stage sticks inside it. p = how far the stage has slid in.
     const ps = frames.map(f => Math.min(1, Math.max(0, 1 - f.getBoundingClientRect().top / vh)));
-    let active = 0;
+    let active = 0, moving = false;
     frames.forEach((f, k) => {
       if (!reduce) { f.style.setProperty("--p", ps[k].toFixed(3)); f.style.setProperty("--cover", (ps[k + 1] || 0).toFixed(3)); }
       if (ps[k] > .5) active = k;
+      if (k > 0 && ps[k] > .02 && ps[k] < .98) moving = true;
     });
     stripLinks.forEach((a, k) => a.classList.toggle("is-on", k === active));
     const r = $(".frames").getBoundingClientRect();
     inDest = r.top < vh * .5 && r.bottom > vh * .5;
-    strip.classList.toggle("is-on", inDest);
+    // the rail sits in the caption band; hide it while the next frame slides over so it never overprints a caption
+    strip.classList.toggle("is-on", inDest && !moving);
     onHead();
   };
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(measure); } };

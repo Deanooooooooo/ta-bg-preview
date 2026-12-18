@@ -231,7 +231,7 @@ html:not(.js) .strip { display: none; }
   body { font-size: 18px; }
   /* phones: photo on top, headline on a solid band below it (no text over the picture) */
   .hero { height: auto; min-height: 0; display: flex; flex-direction: column; background: #101415; }
-  .hero-slides { position: relative; inset: auto; height: 56svh; min-height: 320px; }
+  .hero-slides { position: relative; inset: auto; height: 50svh; min-height: 300px; }
   .hero-shade { display: none; }
   .hero-copy { position: relative; left: auto; right: auto; bottom: auto; padding: 26px var(--pad) 28px; }
   .reel { position: relative; }
