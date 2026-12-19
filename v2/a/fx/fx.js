@@ -15,6 +15,7 @@
     borabora:   {mask:'borabora-hero', water:1, wp:[.715,1.1,1.05,1], bounds:[0,.7,1,1], mobileMask:1},
     'insp-borabora': {mask:'borabora', water:1, wp:[.72,1.15,1.1,1], bounds:[0,.7,1,1]},
     mauritius:  {mask:'mauritius', water:2, wp:[.4,2,1.5,.9], bounds:[0,.38,1,1]},
+    sardinia:   {mask:'sardinia', water:1, wp:[.3,1.5,1.2,.9], bounds:[0,.26,1,1]},
     stmoritz:   {mask:'stmoritz', water:2, wp:[.49,2.2,1.5,.9], bounds:[0,.47,1,1]},
     courchevel: {snow:.9, bounds:[0,0,1,1]},
     gstaad:     {snow:.9, bounds:[0,0,1,1]}
