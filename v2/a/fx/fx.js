@@ -303,7 +303,9 @@
       add(slide, slide.dataset.key, 'slide', () => slide.classList.contains('is-leaving') ? 2 : slide.classList.contains('is-on') ? 1 : 0);
     for (const frame of document.querySelectorAll('.frame[id^="d-"]')) {
       const link = document.querySelector(`.strip a[href="#${frame.id}"]`);
-      if (link) add(frame, frame.id.slice(2), 'frame', () => link.classList.contains('is-on') ? 1 : 0);
+      if (link) add(frame, frame.id.slice(2), 'frame', () =>
+        frame.classList.contains('fx-ready') &&
+        !frame.nextElementSibling?.classList.contains('fx-ready') ? 1 : 0);
     }
     for (const tile of document.querySelectorAll('.insp-tile')) {
       const img = tile.querySelector('img'), name = img && (img.getAttribute('src').match(/insp-([a-z]+)-/)||[])[1];
@@ -337,7 +339,7 @@
       }
       frame = requestAnimationFrame(animate);
     }
-    let interval = 16;
+    let interval = 32;
     // Most fully in view wins, then nearest the middle of the screen; two tiles side by side take turns.
     function score(item) {
       if (!item.visible || !item.img.complete || !item.img.naturalWidth) return 0;
@@ -370,7 +372,7 @@
       const fx = SCENES[next.key];
       const mobile = next.img.currentSrc.includes('-m-');
       const small = innerWidth <= 700;
-      interval = small ? 32 : 16;
+      interval = 32;
       let mask = null;
       if (fx.mask) {
         const file = fx.mask+(mobile && fx.mobileMask ? '-m' : '')+'.png?v=26';
@@ -414,6 +416,7 @@
       resize.observe(item.pic);
       item.img.addEventListener('load',()=>select(active===item));
       if (item.kind === 'slide') classes.observe(item.root,{attributes:true,attributeFilter:['class']});
+      if (item.kind === 'frame') classes.observe(item.root,{attributes:true,attributeFilter:['class']});
       if (item.kind === 'tile') {
         const a = item.root.querySelector('a') || item.root;
         const set = on => () => { item.hover = on; refresh(); };

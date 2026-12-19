@@ -79,7 +79,7 @@
   setPaused(reduce);
   new IntersectionObserver(([e]) => setHold("off", !e.isIntersecting)).observe(hero);
 
-  // destination frames: --p = how far the frame has slid in, --cover = how far the next one covers it
+  // Destination frames crossfade over the preceding scene as they slide into view.
   const frames = $$(".frame"), strip = $(".strip"), stripLinks = $$(".strip a"), dest = $(".dest");
   let ticking = false;
   const measure = () => {
@@ -90,10 +90,12 @@
     let active = 0, moving = false;
     frames.forEach((f, k) => {
       if (!reduce) {
-        f.style.setProperty("--p", ps[k].toFixed(3));
+        const reveal = Math.min(1, ps[k] / .32);
+        f.style.setProperty("--reveal", k ? (reveal * reveal * (3 - 2 * reveal)).toFixed(3) : "1");
+        f.style.setProperty("--zoom", (1.12 - .12 * ps[k]).toFixed(4));
+        f.style.setProperty("--shift", (-6 * (ps[k + 1] || 0)).toFixed(3) + "%");
         f.style.setProperty("--cover", (ps[k + 1] || 0).toFixed(3));
-        // The arriving scene keeps a soft leading edge until it fills the viewport.
-        f.style.setProperty("--edge", Math.round((1 - ps[k]) * Math.min(160, vh * .2)) + "px");
+        f.classList.toggle("fx-ready", ps[k] >= .98);
       }
       if (ps[k] > .5) active = k;
       if (k > 0 && ps[k] > .02 && ps[k] < .98) moving = true;
