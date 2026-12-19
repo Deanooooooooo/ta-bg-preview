@@ -766,3 +766,11 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
 /* contact: phone + email side by side, the office across */
 .contact .contact-office { grid-column: 1 / -1; }
 .f input[list]::-webkit-calendar-picker-indicator { opacity: .55; filter: invert(.8) sepia(.4); }
+/* photo credits collapsed (Dean 19.12): one quiet line, opens on click */
+details.foot-credits { margin-top: 18px; max-width: 120ch; }
+details.foot-credits summary { display: inline-block; cursor: pointer; list-style: none; font: 500 11.5px/1.6 var(--label); letter-spacing: .14em; text-transform: uppercase; color: #7d7468; transition: color .3s var(--ease); }
+details.foot-credits summary::-webkit-details-marker { display: none; }
+details.foot-credits summary::after { content: " +"; }
+details.foot-credits[open] summary::after { content: " −"; }
+details.foot-credits summary:hover, details.foot-credits summary:focus-visible { color: var(--gold); }
+details.foot-credits p { margin-top: 10px; font-size: 13.5px; line-height: 1.65; color: #7d7468; }
