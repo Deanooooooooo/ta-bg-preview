@@ -89,7 +89,12 @@
     const ps = frames.map(f => Math.min(1, Math.max(0, 1 - f.getBoundingClientRect().top / vh)));
     let active = 0, moving = false;
     frames.forEach((f, k) => {
-      if (!reduce) { f.style.setProperty("--p", ps[k].toFixed(3)); f.style.setProperty("--cover", (ps[k + 1] || 0).toFixed(3)); }
+      if (!reduce) {
+        f.style.setProperty("--p", ps[k].toFixed(3));
+        f.style.setProperty("--cover", (ps[k + 1] || 0).toFixed(3));
+        // The arriving scene keeps a soft leading edge until it fills the viewport.
+        f.style.setProperty("--edge", Math.round((1 - ps[k]) * Math.min(160, vh * .2)) + "px");
+      }
       if (ps[k] > .5) active = k;
       if (k > 0 && ps[k] > .02 && ps[k] < .98) moving = true;
     });
