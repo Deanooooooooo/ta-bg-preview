@@ -117,7 +117,7 @@ html:not(.js) .reel { display: none; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: #101415; }
 .frame-pic { position: absolute; inset: 0; min-height: 0; height: 100%; }
 .js .stage { background: transparent; }
-.js .frame-pic { opacity: var(--reveal, 1); }
+.js .frame-pic { opacity: var(--reveal, 1); -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--edge, 1px)); mask-image: linear-gradient(to bottom, transparent 0, #000 var(--edge, 1px)); }
 .js .frame-pic img { transform: translateY(var(--shift, 0%)) scale(var(--zoom, 1.12)); will-change: transform; }
 .stage::after { content: ""; position: absolute; inset: 0; z-index: 2; background: #0b0d0e; opacity: var(--shade, 0); pointer-events: none; }
 .frame-cap { position: relative; z-index: 1; padding: clamp(26px, 3.4vh, 40px) var(--pad) 74px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: 64px; align-items: end; grid-row: 2; padding-top: clamp(120px, 22vh, 220px); background: linear-gradient(to top, rgba(14, 17, 18, .86) 0%, rgba(14, 17, 18, .62) 42%, rgba(14, 17, 18, .22) 75%, rgba(14, 17, 18, 0) 100%); }
@@ -782,5 +782,5 @@ details.foot-credits p { margin-top: 10px; font-size: 13.5px; line-height: 1.65;
 .js .stage { -webkit-mask-image: none; mask-image: none; }
 .top-nav { align-items: center; }
 @media (prefers-reduced-motion: reduce) {
-  .js .frame-pic { opacity: 1; }
+  .js .frame-pic { opacity: 1; -webkit-mask-image: none; mask-image: none; }
 }

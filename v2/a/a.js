@@ -96,6 +96,7 @@
         f.style.setProperty("--shift", (-6 * (ps[k + 1] || 0)).toFixed(3) + "%");
         f.style.setProperty("--cover", (ps[k + 1] || 0).toFixed(3));
         f.style.setProperty("--shade", ((ps[k + 1] || 0) * .35).toFixed(3));
+        f.style.setProperty("--edge", Math.max(1, Math.round((1 - ps[k]) * Math.min(160, vh * .2))) + "px");
         f.classList.toggle("fx-ready", ps[k] >= .98);
       }
       if (ps[k] > .5) active = k;
