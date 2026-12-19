@@ -15,7 +15,8 @@ for (const [name, url] of [
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('response', r => { if (r.status() >= 400 && new URL(r.url()).origin === new URL(url).origin) errors.push(`${r.status()} ${r.url()}`); });
-  await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
+  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+  await page.locator('#d-maldives .frame-pic img').first().waitFor({ state: 'attached' });
   for (const [id, progress] of [['d-maldives', .95], ['d-borabora', .02], ['d-borabora', .28], ['d-borabora', .98], ['d-kyoto', .03]]) {
     const data = await page.evaluate(({ id, progress }) => {
       const frame = document.getElementById(id);
