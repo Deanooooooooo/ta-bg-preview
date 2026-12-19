@@ -12,8 +12,6 @@
     alps:       {snow:1, spin:[.615,.058,1,0], bounds:[0,0,1,1]},
     kyoto:      {mask:'kyoto', sway:4.5, leaves:14, bounds:[0,0,1,1]},
     dubai:      {mask:'dubai', water:2, wp:[.737,1,.7,1], bounds:[0,.72,1,1]},
-    bhutan:     {mask:'ridge', mist:1, sky:.036, bounds:[.45,0,1,.95], mobileMask:1},
-    punakha:    {mask:'valley', mist:2, sky:.036, bounds:[0,0,1,.68], mobileMask:1},
     borabora:   {mask:'borabora-hero', water:1, wp:[.715,1.1,1.05,1], bounds:[0,.7,1,1], mobileMask:1},
     'insp-borabora': {mask:'borabora', water:1, wp:[.72,1.15,1.1,1], bounds:[0,.7,1,1]},
     mauritius:  {mask:'mauritius', water:2, wp:[.4,2,1.5,.9], bounds:[0,.38,1,1]},
@@ -306,7 +304,6 @@
       const link = document.querySelector(`.strip a[href="#${frame.id}"]`);
       if (link) add(frame, frame.id.slice(2), 'frame', () => link.classList.contains('is-on') ? 1 : 0);
     }
-    add(document.querySelector('.insp-feat'), 'punakha', 'feat', () => 1);
     for (const tile of document.querySelectorAll('.insp-tile')) {
       const img = tile.querySelector('img'), name = img && (img.getAttribute('src').match(/insp-([a-z]+)-/)||[])[1];
       // a tile keeps its own mask when the hero shows the same place in another crop

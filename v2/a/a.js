@@ -27,7 +27,7 @@
   const slides = $$(".slide"), tabs = $$(".reel-names button"), reel = $(".reel"), pause = $(".reel-pause");
   const DUR = 7000, FADE = 2200;
   // glass that takes on the destination: curated tint per photograph, read by the hero card, nav capsule and reel capsule
-  const TINT = { maldives: "8 54 60", borabora: "10 48 58", amalfi: "52 38 32", como: "20 40 40", kyoto: "56 26 20", alps: "26 36 52", dubai: "60 40 20", seychelles: "10 48 52", bhutan: "36 38 26" };
+  const TINT = { maldives: "8 54 60", borabora: "10 48 58", amalfi: "52 38 32", como: "20 40 40", kyoto: "56 26 20", alps: "26 36 52", dubai: "60 40 20", seychelles: "10 48 52" };
   const root = document.documentElement;
   let i = 0, timer = 0, paused = reduce, hold = false, left = DUR, started = 0, leaveT = 0;
   reel.style.setProperty("--dur", DUR + "ms");
@@ -109,7 +109,9 @@
   const sel = $("#f-dest"), ask = $(".ask"), askPic = $(".ask-pic");
   const photo = {};
   const srcOf = el => { const img = el && el.querySelector("img"); return img ? (img.currentSrc || img.src) : ""; };
-  $$("[data-dest]").forEach(a => { if (!photo[a.dataset.dest]) photo[a.dataset.dest] = a.closest(".frame, .insp-tile, .insp-feat"); });
+  const placeOf = a => a.closest(".frame, .insp-tile");
+  $$("[data-dest]").forEach(a => { if (!photo[a.dataset.dest]) photo[a.dataset.dest] = placeOf(a); });
+  let from = null;
   let want = "", shown = "", askSeen = false;
   const swap = () => {
     if (want === shown) return;
@@ -119,7 +121,7 @@
     const layer = document.createElement("div");
     layer.className = "ask-dest"; layer.setAttribute("aria-hidden", "true");
     const img = new Image(); img.alt = ""; img.decoding = "async";
-    const pos = getComputedStyle(photo[sel.value] || document.body).getPropertyValue("--pos").trim();
+    const pos = getComputedStyle(from || document.body).getPropertyValue("--pos").trim();
     if (pos) img.style.objectPosition = pos;
     layer.append(img); askPic.append(layer);
     const go = () => requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -129,11 +131,11 @@
     img.onload = go; img.onerror = () => layer.remove();
     img.src = want;
   };
-  const pick = (v) => { want = srcOf(photo[v]); if (askSeen || reduce) swap(); };
+  const pick = (place) => { from = place || null; want = srcOf(from); if (askSeen || reduce) swap(); };
   // start the dissolve only once the enquiry is on screen, so the visitor sees it arrive
   new IntersectionObserver(([e]) => { askSeen = e.isIntersecting; if (askSeen) swap(); }, { threshold: .25 }).observe(ask);
-  $$("[data-dest]").forEach(a => a.addEventListener("click", () => { sel.value = a.dataset.dest; pick(a.dataset.dest); }));
-  sel.addEventListener("change", () => pick(sel.value));
+  $$("[data-dest]").forEach(a => a.addEventListener("click", () => { sel.value = a.dataset.dest; pick(placeOf(a)); }));
+  sel.addEventListener("input", () => { if (photo[sel.value] || !sel.value) pick(photo[sel.value]); });
 
   // gold catching the light: one broad reflection crosses the hotel marks once, when the row comes into view
   const marks = $(".partners-list");
@@ -143,7 +145,9 @@
       const r = marks.getBoundingClientRect();
       lis.forEach(li => {
         const img = li.querySelector("img"), b = li.getBoundingClientRect();
+        const m = img.getBoundingClientRect();
         li.style.setProperty("--logo", `url("${img.currentSrc || img.src}")`);
+        li.style.setProperty("--lw", m.width.toFixed(1) + "px"); li.style.setProperty("--lh", m.height.toFixed(1) + "px");
         li.style.setProperty("--d", (1.1 + (b.left - r.left) / Math.max(1, r.width) * 1.2).toFixed(2) + "s");
       });
     };
@@ -154,6 +158,23 @@
     }, { threshold: .9 });
     io.observe(marks);
   }
+  // phones and tablets: the same marks in two slow rows drifting in opposite directions (the list stays for screen readers; reduced motion keeps the still grid)
+  if (marks && !reduce) {
+    const lis = $$("li", marks), half = Math.ceil(lis.length / 2);
+    const drift = document.createElement("div");
+    drift.className = "partners-drift"; drift.setAttribute("aria-hidden", "true");
+    const tracks = [lis.slice(0, half), lis.slice(half)].map((row, k) => {
+      const r = document.createElement("div"), track = document.createElement("div");
+      r.className = "pd-row" + (k ? " pd-row--rev" : ""); track.className = "pd-track";
+      for (let n = 0; n < 2; n++) row.forEach(li => { const c = li.cloneNode(true); const img = c.querySelector("img"); img.alt = ""; img.loading = "eager"; track.append(c); });
+      r.append(track); drift.append(r); return track;
+    });
+    marks.after(drift);
+    root.classList.add("has-drift");
+    // about 18 px a second, whatever the row's length
+    const pace = () => tracks.forEach(t => { const w = t.scrollWidth / 2; if (w) t.style.animationDuration = (w / 18).toFixed(1) + "s"; });
+    addEventListener("load", pace); addEventListener("resize", pace); pace();
+  }
   // preview form: nothing is sent and nothing goes into the URL
   const form = $("#form"), sendBtn = form.querySelector("button[type=submit]");
   sendBtn.disabled = false;
@@ -161,7 +182,7 @@
 
   // quiet reveals
   if (!reduce && "IntersectionObserver" in window) {
-    const els = $$(".dest-head > *, .insp-head > *, .insp-feat-card, .insp-tile, .how-copy > *, .services > li, .partners-head > *, .partners-list > li, .agency-head > *, .ledger > div, .person, .ask-panel > *");
+    const els = $$(".dest-head > *, .insp-head > *, .insp-tile, .how-copy > *, .services > li, .partners-head > *, .partners-list > li, .agency-head > *, .ledger > div, .person, .ask-panel > *");
     els.forEach(el => el.classList.add("rv"));
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
     els.forEach(el => io.observe(el));
