@@ -95,6 +95,7 @@
         f.style.setProperty("--zoom", (1.12 - .12 * ps[k]).toFixed(4));
         f.style.setProperty("--shift", (-6 * (ps[k + 1] || 0)).toFixed(3) + "%");
         f.style.setProperty("--cover", (ps[k + 1] || 0).toFixed(3));
+        f.style.setProperty("--shade", ((ps[k + 1] || 0) * .35).toFixed(3));
         f.classList.toggle("fx-ready", ps[k] >= .98);
       }
       if (ps[k] > .5) active = k;
