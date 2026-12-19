@@ -713,6 +713,10 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
 /* ---- Niki 19.12: founding year, 21 hotel marks, richer services, two directors, contact without hours ---- */
 .hero-copy .eyebrow .est { display: inline-flex; align-items: center; gap: 14px; margin-left: 14px; color: #e4cf9f; letter-spacing: .26em; }
 .hero-copy .eyebrow .est::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .8; }
+@media (max-width: 640px) {
+  .hero-copy .eyebrow .est { display: flex; margin: 12px 0 0; }
+  .hero-copy .eyebrow .est::before { width: 22px; height: 1px; border-radius: 0; }
+}
 /* hotel marks: a quiet 7 x 3 index on wide screens, hairlines between the cells; each mark scales proportionally inside its cell */
 .partners-head p { max-width: 34em; }
 .partners-list { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); max-width: 1320px; margin: clamp(52px, 5.4vw, 80px) auto 0; gap: 0; }
@@ -727,6 +731,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
   .partners-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; }
   .partners-list li { height: 96px; border: 0 !important; }
   .partners-list img { max-height: calc(var(--h) * .86); }
+  .partners-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .has-drift .partners-list { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
   .has-drift .partners-drift { display: grid; gap: clamp(26px, 6vw, 40px); margin: clamp(44px, 9vw, 64px) calc(-1 * var(--pad)) 0; }
   .pd-row { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
