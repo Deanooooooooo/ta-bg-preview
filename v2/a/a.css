@@ -784,3 +784,9 @@ details.foot-credits p { margin-top: 10px; font-size: 13.5px; line-height: 1.65;
 @media (prefers-reduced-motion: reduce) {
   .js .frame-pic { opacity: 1; -webkit-mask-image: none; mask-image: none; }
 }
+
+/* Equal outer gutters for the two mobile glass cards. */
+@media (max-width: 640px) {
+  .hero-copy { max-width: none; }
+  .frame-cap { max-width: none; justify-self: stretch; }
+}
